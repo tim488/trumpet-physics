@@ -8,7 +8,7 @@
 | `lips.js` | playing frequency, threshold, wave shapes | one mass per lip, outward-striking, Bernoulli flow, air column as a sum of modes fitted to the impedance (Velut et al. 2017, lip contact after Adachi & Sato 1996) |
 | `steepening.js` | steepening of loud waves, shock formation | simple-wave theory with Hopf-Lax solution, widening tube via stretched length |
 | `echo.js` | the introductory echo and swing figures | exact sum of echoes with a constant 15 % loss per round trip; linear pendulum with short pushes |
-| `family.js` | natural notes of other brass instruments, trombone slide, cylinder to cone | ideal multiples of the nominal fundamental; effective length c/2f; truncated-cone equation |
+| `family.js` | natural notes of other brass instruments, trombone slide, fourth valve, cylinder to cone | ideal multiples of the nominal fundamental; effective length c/2f; truncated-cone equation |
 | `valves.js`, `music.js` | valve lengths, fingerings, note names | arithmetic of tube length |
 
 Air is dry, 30 °C on the page and 25 °C in the comparison with the measurement.

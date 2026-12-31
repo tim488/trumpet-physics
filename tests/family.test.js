@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FAMILY, slideOut, coneMode } from '../src/physics/family.js';
+import { FAMILY, slideOut, coneMode, lowered } from '../src/physics/family.js';
 import { instrument, sweep, peaks } from '../src/physics/acoustics.js';
 import { cone } from '../src/physics/bore.js';
 import { air } from '../src/physics/air.js';
@@ -32,4 +32,13 @@ test('tube length and fundamental belong together', () => {
     const q = 346 / (2 * f) / length;
     assert.ok(q > 1.02 && q < 1.12, `${id} ${q}`);
   }
+});
+
+test('a fourth valve covers most of the low octave but not all of it', () => {
+  assert.ok(Math.abs(lowered([5]) - 5) < 1e-9);
+  assert.ok(Math.abs(lowered([2, 1, 3]) - 5.46) < 0.01);
+  assert.ok(Math.abs(lowered([1, 3, 5]) - 8) < 0.05); // piccolo: sounding D4
+  assert.ok(lowered([2, 1, 3, 5]) > 9.2 && lowered([2, 1, 3, 5]) < 9.3);
+  const quarter = (343.4 / (2 * 116.54)) * (2 ** (0.5 / 12) - 1); // m of tube on a B-flat trumpet
+  assert.ok(quarter > 0.04 && quarter < 0.045);
 });

@@ -1,4 +1,4 @@
-// The natural notes of five brass instruments, at true pitch or relative to their own fundamental.
+// The natural notes of six brass instruments, at true pitch or relative to their own fundamental.
 import { canvas, controls, choice, button, readout, colors } from '../figure.js';
 import { prepare, text, line, dot } from '../plot.js';
 import { tr, num } from '../lang.js';
@@ -8,7 +8,7 @@ import { tone } from '../audio.js';
 const N = 16;
 
 export default function family(root, redraw) {
-  const c = canvas(root, 392, 'Naturtöne von fünf Blechblasinstrumenten', 'Natural notes of five brass instruments');
+  const c = canvas(root, 454, 'Naturtöne von sechs Blechblasinstrumenten', 'Natural notes of six brass instruments');
   let sel = 'trumpet', goal = 0, t = 0;
   const get = () => FAMILY.find((q) => q.id === sel);
   const bar = controls(root), say = readout(root);
@@ -36,8 +36,8 @@ export default function family(root, redraw) {
       FAMILY.forEach((q, i) => {
         const y = top + i * row, on = q.id === sel;
         text(g, tr(q.de, q.en) + `, ${num(q.length, 1)} m`, x0 - 8, y - 20, { color: colors.ink, bold: on, halo: true });
-        line(g, [[X(q, 1), y], [X(q, N), y]], colors.ink2, { width: 1, alpha: 0.4 });
-        for (let k = 1; k <= N; k++) {
+        line(g, [[X(q, 1), y], [X(q, q.max ?? N), y]], colors.ink2, { width: 1, alpha: 0.4 });
+        for (let k = 1; k <= (q.max ?? N); k++) {
           const x = X(q, k), usual = k > 1 && k <= q.top;
           if (usual) dot(g, x, y, on ? colors.s2 : colors.s1, w < 560 ? 4 : 5.5);
           else { g.beginPath(); g.arc(x, y, 3.2, 0, 7); g.fillStyle = colors.surface; g.fill(); g.strokeStyle = on ? colors.s2 : colors.ink2; g.lineWidth = 1.5; g.stroke(); }
