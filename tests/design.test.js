@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { instrument, sweep, peaks } from '../src/physics/acoustics.js';
-import { trumpetBore, volume, pressureShare, VALVES_AT } from '../src/physics/trumpet.js';
+import { trumpetBore, mouthpieceOnly, volume, pressureShare, VALVES_AT } from '../src/physics/trumpet.js';
 import { bendCents } from '../src/physics/bore.js';
 import { air } from '../src/physics/air.js';
 import { deviations, pullFor, valvePull, correction, COMBOS, valveLength, peakNear, PULL_START } from '../src/physics/valves.js';
@@ -24,6 +24,13 @@ test('a deep funnel weakens the high resonances and detunes unevenly', () => {
   near(p[7].z / cup[7].z, 0.33, 0.03);
   near(cents(p[3], cup[3]), -50, 3); near(cents(p[7], cup[7]), -11, 3);
   near(cents(q[3], cup[3]), 0, 3); near(cents(q[1], cup[1]), 39, 4); near(cents(q[7], cup[7]), 43, 4);
+});
+
+test('twice the air lowers the note of the mouthpiece from about 700 to 575 Hz', () => {
+  const pop = (d) => peaks(sweep(instrument(mouthpieceOnly(d), O), 300, 1500, 4))[0].f;
+  near(pop({}), 700, 10); near(pop({ funnel: true, cupDepth: 0.03 }), 575, 10);
+  const tall = cup.filter((q) => q.z > 0.8 * Math.max(...cup.map((v) => v.z))).map((q) => q.f);
+  assert.ok(tall[0] > 450 && tall.at(-1) < 810);
 });
 
 test('valve positions: C5 differs most, E5 the other way round', () => {

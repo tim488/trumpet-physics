@@ -49,7 +49,7 @@ export default function mouthpiece(root, redraw) {
 
       const { X, Y } = axes(g, box, { x: [40, 1500], y: [0, 200], yt: [0, 50, 100, 150, 200], xt: w < 560 ? [250, 500, 750, 1000, 1250] : [200, 400, 600, 800, 1000, 1200, 1400], xf: (v) => num(v), xl: tr('Frequenz in Hz', 'Frequency in Hz'), yl: tr('Impedanz in MPa·s/m³', 'Impedance in MPa·s/m³') });
       line(g, [[X(pop), box.y], [X(pop), box.y + box.h]], colors.ink2, { width: 1.5, dash: [6, 4] });
-      text(g, tr('Mundstück allein', 'mouthpiece alone'), X(pop) + 6, box.y + 7, { halo: true });
+      text(g, tr('Eigenton', 'own note'), X(pop) + 6, box.y + 7, { halo: true });
       const o = curve();
       line(g, o.f.map((f, i) => [X(f), Y(o.z[i] / 1e6)]).filter((_, i) => o.f[i] >= 40 && o.f[i] <= 1500), colors.ink2, { width: 1.2, alpha: 0.7 });
       line(g, s.f.map((f, i) => [X(f), Y(Math.min(200, s.z[i] / 1e6))]), colors.s1);
@@ -59,9 +59,12 @@ export default function mouthpiece(root, redraw) {
       const mm = Math.abs(1000 * cut), slide = !retune || mm < 0.5 ? '' : cut > 0
         ? tr(` Zum Nachstimmen wurde das Rohr um ${num(mm)} mm verkürzt.`, ` To retune, the tube was shortened by ${num(mm)} mm.`)
         : tr(` Zum Nachstimmen wurde das Rohr um ${num(mm)} mm verlängert.`, ` To retune, the tube was lengthened by ${num(mm)} mm.`);
+      const same = !retune && JSON.stringify(d) === JSON.stringify(START);
       say(tr(
-        `Volumen <b>${num(V, 2)} cm³</b>, Eigenton des Mundstücks <b>${num(pop)} Hz</b>. Verschiebung der Resonanzen 2, 4, 6, 8 gegenüber der Ausgangsform in Cent: <b>${shift}</b>. Resonanz 8 ist ${num(strong)} % so stark wie dort.${slide} Grau: Ausgangsform.`,
-        `Volume <b>${num(V, 2)} cm³</b>, mouthpiece resonance <b>${num(pop)} Hz</b>. Shift of resonances 2, 4, 6, 8 from the original shape in cents: <b>${shift}</b>. Resonance 8 is ${num(strong)}% as strong as there.${slide} Grey: original shape.`));
+        `Luft im Mundstück <b>${num(V, 2)} cm³</b>, Eigenton <b>${num(pop)} Hz</b>.`,
+        `Air in the mouthpiece <b>${num(V, 2)} cm³</b>, own note <b>${num(pop)} Hz</b>.`) + (same ? '' : tr(
+        ` Resonanz 8 ist <b>${num(strong)} %</b> so stark wie bei der ursprünglichen Form. Verschiebung in Cent: Resonanz <b>${shift}</b>.${slide}`,
+        ` Resonance 8 is <b>${num(strong)}%</b> as strong as with the original shape. Shift in cents: resonance <b>${shift}</b>.${slide}`)));
     },
   };
 }
