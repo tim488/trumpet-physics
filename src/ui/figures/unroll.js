@@ -10,7 +10,7 @@ import { trumpetPath, EXTRA, BYPASS, LOWER } from '../trumpet-path.js';
 const ALL = trumpetPath([1, 2, 3]);
 // colour of the air in every part, in the order in which it meets them
 const PART = { mouthpiece: 's5', leadpipe: 's1', slide: 's4', valves: 's3', bell: 's2', rest: 'grid' };
-const SLIDE = [0.39, 0.65]; // the bow at the front with its two legs
+const SLIDE = [0.39, 0.65]; // the bow at the front with its two legs; the leadpipe reaches up to it
 
 export default function unroll(root, redraw) {
   const c = canvas(root, 350, 'Trompete im richtigen Maßstab mit dem Weg der Luft, gefaltet und abgewickelt', 'Trumpet to scale with the path of the air, folded and unrolled');
@@ -95,10 +95,10 @@ export default function unroll(root, redraw) {
         g.globalAlpha = 1;
       }
       const piece = (from, to, part) => pipe(pts.slice(at(from), at(to) + 1), tint(part));
-      piece(DIM.xLeadEnd, xBell, 'rest');
+      piece(SLIDE[1], xBell, 'rest');
       piece(...SLIDE, 'slide');
       for (const v of [3, 2, 1]) piece(start[v], start[v] + BYPASS[v] + (pressed.includes(v) ? EXTRA[v] : 0), 'valves');
-      body(DIM.xBackbore, DIM.xLeadEnd, 'leadpipe');
+      body(DIM.xBackbore, SLIDE[0], 'leadpipe');
       body(0, DIM.xBackbore, 'mouthpiece');
       arrows(0, xBell);
 
@@ -112,14 +112,14 @@ export default function unroll(root, redraw) {
       const cm = (m) => `${num(100 * m)} cm`;
       if (e < 0.02) {
         note(...on(0.01, 1), 18, tr('Mundstück', 'Mouthpiece'));
-        note(...on(0.1, -1), small ? -20 : -34, `${tr('Mundrohr', 'Leadpipe')}, ${cm(DIM.xLeadEnd - DIM.xBackbore)}`);
+        note(...on(0.1, -1), small ? -20 : -34, `${tr('Mundrohr', 'Leadpipe')}, ${cm(SLIDE[0] - DIM.xBackbore)}`);
         note(X(0.45), Y(LOWER + DIM.rBore) + 4, 14, tr('Stimmzug', 'Tuning slide'));
         note(...on(length - 0.09, -1), -18, tr('Schallbecher', 'Bell'));
         for (const v of [1, 2, 3]) text(g, String(v), X(ALL.pts[0][0] + 0.47 - (0.145 + { 1: 0.035, 2: 0, 3: -0.035 }[v])), Y(LOWER - 0.131) - 9, { align: 'center', color: colors.ink });
         text(g, tr('Ventile', 'Valves'), X(0.325), Y(LOWER - 0.131) - 25, { align: 'center', color: colors.ink });
       } else if (e > 0.98) {
         note(...on(0.02, 1), 26, tr('Mundstück', 'Mouthpiece'), { align: 'left', more: cm(DIM.xBackbore) });
-        note(...on((DIM.xBackbore + DIM.xLeadEnd) / 2, -1), -26, tr('Mundrohr', 'Leadpipe'), { more: cm(DIM.xLeadEnd - DIM.xBackbore) });
+        note(...on((DIM.xBackbore + SLIDE[0]) / 2, -1), -26, tr('Mundrohr', 'Leadpipe'), { more: cm(SLIDE[0] - DIM.xBackbore) });
         note(...on((SLIDE[0] + SLIDE[1]) / 2, -1), small ? -60 : -26, tr('Stimmzug', 'Tuning slide'), { more: cm(SLIDE[1] - SLIDE[0]) });
         note(...on((start[3] + xBell) / 2, 1), 26, tr('Ventile 3, 2, 1', 'Valves 3, 2, 1'), { more: extra ? `+ ${cm(extra)}` : '' });
         const [bx, by] = on((xBell + length) / 2, 1);
