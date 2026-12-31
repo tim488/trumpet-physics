@@ -103,10 +103,15 @@ test('only the trumpet bell brings resonances 2 to 6 close to whole numbers', ()
   assert.ok(top.late > 2200 && top.late < 2300 && Math.abs(top.early / top.trumpet - 0.5) < 0.02);
 });
 
-test('a small bell that opens early detunes the second resonance and reflects a third at 1500 Hz', () => {
-  const pocket = { rBell: 0.038, flare: 1 }, options = { T: 30, tol: 0.04 };
-  const share = (changes) => bellReflection(instrument([trumpetBore(0, changes).at(-1)], { ...options, losses: false }), 1500, air(30));
-  assert.ok(Math.abs(share(pocket) - 1 / 3) < 0.03 && share({}) < 0.1);
-  const f = peaks(sweep(instrument(trumpetBore(0, pocket), options), 160, 760, 2)).map((q) => q.f);
-  assert.ok(Math.abs(cents(2 * f[0], f[2]) - 70) < 6);
+test('for an early-opening bell the mouthpiece corrects the high resonances and the leadpipe the low ones', () => {
+  const off = (changes) => {
+    const f = peaks(sweep(instrument(trumpetBore(0, { flare: 1, ...changes }), { T: 30, tol: 0.06 }), 150, 1050, 3)).map((q) => q.f).slice(0, 7);
+    const d = f.map((v, i) => cents(4 * v, f[2] * (i + 2)));
+    return { low: Math.abs(d[0]), high: Math.abs(d[6]), mean: Math.sqrt(d.reduce((sum, v) => sum + v * v, 0) / 7) };
+  };
+  const mouthpiece = { cupDepth: 0.006, rThroat: 0.0026 }, leadpipe = { rLeadIn: 0.0056, xLeadEnd: 0.4725 };
+  const none = off({}), m = off(mouthpiece), l = off(leadpipe), both = off({ ...mouthpiece, ...leadpipe });
+  assert.ok(m.high < none.high / 2 && m.low > 0.8 * none.low, 'the mouthpiece acts on the high ones');
+  assert.ok(l.low < none.low / 4 && l.high >= none.high, 'the leadpipe acts on the low ones');
+  assert.ok(both.mean < 18 && m.mean > 28 && l.mean > 38, 'neither is enough on its own');
 });

@@ -64,10 +64,10 @@ fit. The independent checks are listed below.
   wrongly put the barrier near 10 kHz instead of 1.5 kHz.
 - **Bell shapes:** the early and late bells change only the flare exponent (1 and 0.35 instead of 0.5); length and
   rim stay the same. They are worked examples, not measured instruments.
-- **Pocket trumpet:** rim radius 38 mm instead of 61.3 mm and flare exponent 1 instead of 0.5 (small, opens early);
-  an assumed shape, not a measured one. Rims of 76 to 94 mm with exponents 0.8 to 1 behave alike: second resonance
-  43 to 79 cents sharp, 17 to 34 % reflected at 1500 Hz (normal bell: 7 %). The link to a "nasal" sound is a
-  conjecture; no study was found, and the page says "could".
+- **Matching an early bell (exponent 1):** mean deviation of resonances 2 to 8 from whole numbers 52 cents; with the
+  mouthpiece changed (cup depth, throat) 32, with the leadpipe changed 43, with both 13; model trumpet 18. The
+  leadpipe brings resonance 2 from 83 to 11 cents, the mouthpiece resonance 8 from -74 to -32. A calculation within
+  plausible limits, not the design of a real instrument. A straight cone as bell matched worse.
 - **Piccolo trumpet:** the late bell only resembles one. Checked with a bell half as long and a 101 mm rim (Yamaha
   YTR-9835; how it widens is assumed, exponents 0.4 to 0.6): barrier at 1650 to 2430 Hz, 56 to 75 % reflected at
   1200 Hz, against 2280 Hz and 57 % for the late bell and 1530 Hz and 33 % for the trumpet.
