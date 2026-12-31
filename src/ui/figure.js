@@ -1,0 +1,115 @@
+// Lifecycle of the interactive figures: built when they come near the screen,
+// animated only while visible and while animation is switched on.
+import { onLang, both, tr } from './lang.js';
+
+const figures = [];
+export const motion = { on: !matchMedia('(prefers-reduced-motion: reduce)').matches };
+const css = () => getComputedStyle(document.documentElement);
+export let colors = {};
+const NAMES = ['surface', 'ink', 'ink2', 'grid', 's1', 's2', 's3', 'brass', 'brass-fill', 'pos', 'neg', 'mid', 'lip'];
+export function readColors() {
+  const c = css();
+  colors = Object.fromEntries(NAMES.map((n) => [n, c.getPropertyValue(`--${n}`).trim()]));
+}
+
+export function register(id, build) {
+  const root = document.getElementById(id);
+  figures.push({ root, build, fig: null, visible: false });
+}
+
+function redraw(f) { if (f.fig) f.fig.draw(f.time ?? 0); }
+export const redrawAll = () => figures.forEach(redraw);
+
+export function start() {
+  readColors();
+  const near = new IntersectionObserver((es) => es.forEach((e) => {
+    const f = figures.find((x) => x.root === e.target);
+    if (e.isIntersecting && !f.fig) {
+      f.time = 0;
+      f.fig = f.build(f.root, () => redraw(f));
+      redraw(f);
+    }
+  }), { rootMargin: '600px' });
+  const seen = new IntersectionObserver((es) => es.forEach((e) => {
+    figures.find((x) => x.root === e.target).visible = e.isIntersecting;
+  }));
+  figures.forEach((f) => { near.observe(f.root); seen.observe(f.root); });
+  onLang(redrawAll);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readColors(); redrawAll(); });
+  addEventListener('resize', redrawAll);
+  let last = performance.now();
+  const tick = (now) => {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    for (const f of figures) {
+      if (f.fig && f.visible && (f.fig.animated || f.fig.busy?.()) && (motion.on || f.fig.busy?.())) {
+        f.time += dt;
+        f.fig.draw(f.time, dt);
+      }
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+const el = (tag, cls, html) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = html;
+  return e;
+};
+
+export function canvas(root, height, de, en) {
+  const c = el('canvas');
+  c.dataset.height = height;
+  c.setAttribute('role', 'img');
+  const label = () => c.setAttribute('aria-label', tr(de, en));
+  label(); onLang(label);
+  root.append(c);
+  return c;
+}
+
+export const controls = (root) => root.appendChild(el('div', 'controls'));
+
+export function slider(parent, { de, en, min, max, step, value, format, log }, onInput) {
+  const wrap = el('label', 'slider', `<span class="name">${both(de, en)}</span>`);
+  const out = el('output'), input = el('input');
+  input.type = 'range';
+  const to = log ? Math.log : (x) => x, from = log ? Math.exp : (x) => x;
+  Object.assign(input, { min: to(min), max: to(max), step: log ? 'any' : step });
+  input.value = to(value);
+  const show = () => { out.textContent = format(from(+input.value)); input.setAttribute('aria-valuetext', out.textContent); };
+  input.addEventListener('input', () => { show(); onInput(from(+input.value)); });
+  onLang(show);
+  wrap.append(out, input);
+  parent.append(wrap);
+  show();
+  return { set: (v) => { input.value = to(v); show(); } };
+}
+
+export function button(parent, de, en, onClick, cls = '') {
+  const b = el('button', cls, both(de, en));
+  b.type = 'button';
+  b.addEventListener('click', onClick);
+  parent.append(b);
+  return b;
+}
+
+// A row of mutually exclusive buttons.
+export function choice(parent, items, value, onChange, labelDe, labelEn) {
+  const g = el('div', 'choice');
+  g.setAttribute('role', 'group');
+  if (labelDe) g.append(el('span', 'name', both(labelDe, labelEn)));
+  const bs = items.map(([v, de, en]) => button(g, de, en ?? de, () => { set(v); onChange(v); }));
+  const set = (v) => bs.forEach((b, i) => b.setAttribute('aria-pressed', String(items[i][0] === v)));
+  set(value);
+  parent.append(g);
+  return { set };
+}
+
+export function readout(root) {
+  const r = el('p', 'readout');
+  r.setAttribute('aria-live', 'polite');
+  root.append(r);
+  return (html) => { if (r.innerHTML !== html) r.innerHTML = html; };
+}

@@ -1,0 +1,48 @@
+# The model behind the page
+
+## Parts
+
+| File | What it computes | Method |
+|---|---|---|
+| `acoustics.js` | input impedance, pressure along the tube, energy balance | transfer matrices, Zwikker-Kosten wall losses, unflanged radiation (Dalmont, Nederveen & Joly 2001), curved wavefronts measured along the wall (Hélie 2003) |
+| `lips.js` | playing frequency, threshold, wave shapes | one mass per lip, outward-striking, Bernoulli flow, air column as a sum of modes fitted to the impedance (Velut et al. 2017, lip contact after Adachi & Sato 1996) |
+| `steepening.js` | steepening of loud waves, shock formation | simple-wave theory with Hopf-Lax solution, widening tube via stretched length |
+| `valves.js`, `music.js` | valve lengths, fingerings, note names | arithmetic of tube length |
+
+Air is dry, 30 °C on the page and 25 °C in the comparison with the measurement.
+
+## Dimensions of the trumpet
+
+Published: bore 11.66 mm (Bach ML), bell diameter about 122.5 mm, leadpipe
+venturi about 8.8 mm, mouthpiece throat 3.66 mm, Bessel-like bell with exponent
+0.5 to 0.65 (Benade 1973), tube length about 4.5 ft.
+
+Fitted to the measured resonances of Chen, Smith & Wolfe (2012), because no
+published value was found: start of the bell, shape of the cup, length of the leadpipe.
+The good agreement in the table on the page is therefore partly a result of the
+fit. The independent checks are listed below.
+
+## Checks (`npm test`)
+
+- Impedance peaks against OpenWind 0.12.4 (Inria) for the same bore: within 1 cent
+  below 900 Hz, within 5 cents up to 1700 Hz. OpenWind is GPL software; it was only
+  run for comparison, none of its code is used. Its results are in
+  `tests/fixtures/openwind.json`.
+- Closed and open cylinders and energy conservation against closed formulas.
+- Steepening against the exact Fubini solution and the sawtooth (Fay) solution.
+- Lip threshold against the range measured by Fletcher & Tarnopolsky (1999).
+- Valve lengths against the values given by HyperPhysics after Backus.
+- Every German text has an English partner.
+
+## Known limits
+
+- **Lips:** one direction of motion only. The model plays 80 to 140 cents above the
+  resonance. Real players are closer to it and can bend to both sides
+  (Boutin, Smith & Wolfe 2020).
+- **Steepening:** no wall losses, so it is slightly too strong. The input is a
+  simplified pulse, not a measured mouthpiece signal.
+- **Valve chart:** assumes exactly harmonic natural notes and valves that are each
+  in tune alone. Real instruments differ by up to about 30 cents.
+- **Geometry:** bends, valve passages and leaks are ignored, as are wall vibrations.
+- **Measured resonances** were read off a printed figure, about ±5 Hz.
+- **Sounds** are synthetic and only illustrate pitch and spectrum.

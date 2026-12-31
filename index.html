@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie eine Trompete funktioniert</title>
+<meta name="description" content="Die Physik der Trompete, interaktiv erklärt. The physics of the trumpet, explained interactively.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="src/ui/main.js"></script>
+</head>
+<body>
+<header class="bar">
+<div class="langs" role="group" aria-label="Sprache / Language"><button type="button" data-set-lang="de">Deutsch</button><button type="button" data-set-lang="en">English</button></div>
+<button type="button" id="motion"><span lang="de">Animation anhalten</span><span lang="en">Pause animation</span></button>
+</header>
+<div class="layout">
+<nav class="toc" aria-label="Inhalt / Contents"><ol>
+<li><a href="#loop"><span lang="de">Das Prinzip in einem Kreis</span><span lang="en">The principle in one loop</span></a></li>
+<li><a href="#wave"><span lang="de">Was in der Luft schwingt</span><span lang="en">What vibrates in the air</span></a></li>
+<li><a href="#reflect"><span lang="de">Warum eine Welle am offenen Ende umkehrt</span><span lang="en">Why a wave turns around at an open end</span></a></li>
+<li><a href="#standing"><span lang="de">Stehende Wellen</span><span lang="en">Standing waves</span></a></li>
+<li><a href="#build"><span lang="de">Vom Rohr zur Trompete</span><span lang="en">From tube to trumpet</span></a></li>
+<li><a href="#bell"><span lang="de">Der Schallbecher als Spiegel</span><span lang="en">The bell as a mirror</span></a></li>
+<li><a href="#mouthpiece"><span lang="de">Was das Mundstück tut</span><span lang="en">What the mouthpiece does</span></a></li>
+<li><a href="#impedance"><span lang="de">Die Landkarte der Trompete</span><span lang="en">The map of the trumpet</span></a></li>
+<li><a href="#lips"><span lang="de">Die Lippen als Ventil</span><span lang="en">The lips as a valve</span></a></li>
+<li><a href="#regime"><span lang="de">Warum manche Töne sicherer sind</span><span lang="en">Why some notes are more secure</span></a></li>
+<li><a href="#valves"><span lang="de">Ventile und ihr eingebauter Fehler</span><span lang="en">Valves and their built-in error</span></a></li>
+<li><a href="#loud"><span lang="de">Warum es laut schmettert</span><span lang="en">Why it blares when loud</span></a></li>
+<li><a href="#energy"><span lang="de">Wohin die Energie geht</span><span lang="en">Where the energy goes</span></a></li>
+<li><a href="#myths"><span lang="de">Oft gehört, und was stimmt</span><span lang="en">Often heard, and what is true</span></a></li>
+<li><a href="#model"><span lang="de">Wie verlässlich ist das alles?</span><span lang="en">How reliable is all this?</span></a></li>
+<li><a href="#sources"><span lang="de">Quellen</span><span lang="en">Sources</span></a></li>
+</ol></nav>
+<main>
+<div class="intro">
+<h1><span lang="de">Wie eine Trompete funktioniert</span><span lang="en">How a trumpet works</span></h1>
+<p class="lead" lang="de">Ein Rohr aus Messing, knapp 1,4 Meter lang, und zwei Lippen. Daraus entsteht einer der durchdringendsten Klänge des Orchesters. Diese Seite geht den Weg vom Atem bis zum Schall Schritt für Schritt durch, mit Bildern, die man anfassen, und Tönen, die man hören kann.</p>
+<p class="lead" lang="en">A brass tube just under 1.4 metres long, and two lips. Together they make one of the most penetrating sounds of the orchestra. This page follows the path from breath to sound step by step, with pictures you can touch and tones you can hear.</p>
+<figure id="fig-unroll">
+<figcaption><span lang="de">Die Modelltrompete dieser Seite im richtigen Maßstab, ohne Details wie Stützen und Ventilbögen. Abgewickelt sieht man, was die Physik sieht: ein langes Rohr, das sich erst am Ende weit öffnet. Die Biegungen spielen für den Klang kaum eine Rolle.</span><span lang="en">The model trumpet of this page, to scale, without details such as braces and valve loops. Unrolled, you see what physics sees: a long tube that opens wide only at the end. The bends hardly matter for the sound.</span></figcaption>
+</figure>
+</div>
+<section id="loop">
+<h2><span lang="de">Das Prinzip in einem Kreis</span><span lang="en">The principle in one loop</span></h2>
+<p lang="de">Eine Trompete ist kein Verstärker für summende Lippen. Lippen und Luftsäule bilden zusammen einen Kreislauf: Die Lippen lassen Luft stoßweise ins Rohr. Die Stöße laufen als Schallwelle zum Schallbecher und werden dort größtenteils zurückgeworfen. Die zurückkehrende Welle drückt auf die Lippen und bestimmt mit, wann sie sich wieder öffnen.</p>
+<p lang="en">A trumpet is not an amplifier for buzzing lips. Lips and air column form a loop: the lips let air into the tube in puffs. The puffs travel to the bell as a sound wave, and most of the wave is thrown back there. The returning wave pushes on the lips and helps decide when they open again.</p>
+<figure class="diagram"><svg class="wide" viewBox="0 0 760 210" role="img" aria-labelledby="loop-t"><title id="loop-t">Lips, air column, bell / Lippen, Luftsäule, Schallbecher</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z"/></marker></defs>
+<g class="box"><rect x="4" y="62" width="130" height="66" rx="6"/><rect x="212" y="62" width="130" height="66" rx="6"/><rect x="420" y="62" width="130" height="66" rx="6"/><rect x="626" y="62" width="130" height="66" rx="6"/></g>
+<g class="arr"><path d="M136 95H206"/><path d="M344 84H414"/><path d="M552 95H620"/><path d="M485 130V172H277V134" class="back"/></g>
+<g class="t" lang="de"><text x="69" y="91">Lunge</text><text x="69" y="112" class="sub">stetiger Druck</text><text x="277" y="91">Lippen</text><text x="277" y="112" class="sub">Ventil</text><text x="485" y="91">Luftsäule</text><text x="485" y="112" class="sub">Resonator</text><text x="691" y="91">Raum</text><text x="691" y="112" class="sub">Schall</text><text x="171" y="80" class="sub">Atem</text><text x="379" y="70" class="sub">Luftstöße</text><text x="586" y="80" class="sub">wenig</text><text x="381" y="194" class="sub">zurückkehrende Welle steuert die Lippen</text></g>
+<g class="t" lang="en"><text x="69" y="91">Lungs</text><text x="69" y="112" class="sub">steady pressure</text><text x="277" y="91">Lips</text><text x="277" y="112" class="sub">valve</text><text x="485" y="91">Air column</text><text x="485" y="112" class="sub">resonator</text><text x="691" y="91">Room</text><text x="691" y="112" class="sub">sound</text><text x="171" y="80" class="sub">breath</text><text x="379" y="70" class="sub">puffs</text><text x="586" y="80" class="sub">a little</text><text x="381" y="194" class="sub">returning wave controls the lips</text></g>
+</svg>
+<svg class="tall" viewBox="0 0 340 440" aria-hidden="true">
+<g class="box"><rect x="30" y="4" width="170" height="62" rx="6"/><rect x="30" y="126" width="170" height="62" rx="6"/><rect x="30" y="248" width="170" height="62" rx="6"/><rect x="30" y="370" width="170" height="62" rx="6"/></g>
+<g class="arr"><path d="M115 68V120"/><path d="M115 190V242"/><path d="M115 312V364"/><path d="M200 279H252V157H208" class="back"/></g>
+<g class="t" lang="de"><text x="115" y="30">Lunge</text><text x="115" y="51" class="sub">stetiger Druck</text><text x="115" y="152">Lippen</text><text x="115" y="173" class="sub">Ventil</text><text x="115" y="274">Luftsäule</text><text x="115" y="295" class="sub">Resonator</text><text x="115" y="396">Raum</text><text x="115" y="417" class="sub">Schall</text><text x="152" y="99" class="sub">Atem</text><text x="165" y="221" class="sub">Luftstöße</text><text x="150" y="343" class="sub">wenig</text><text x="296" y="205" class="sub">Welle</text><text x="296" y="223" class="sub">steuert</text><text x="296" y="241" class="sub">Lippen</text></g>
+<g class="t" lang="en"><text x="115" y="30">Lungs</text><text x="115" y="51" class="sub">steady pressure</text><text x="115" y="152">Lips</text><text x="115" y="173" class="sub">valve</text><text x="115" y="274">Air column</text><text x="115" y="295" class="sub">resonator</text><text x="115" y="396">Room</text><text x="115" y="417" class="sub">sound</text><text x="154" y="99" class="sub">breath</text><text x="150" y="221" class="sub">puffs</text><text x="154" y="343" class="sub">a little</text><text x="296" y="205" class="sub">wave</text><text x="296" y="223" class="sub">controls</text><text x="296" y="241" class="sub">lips</text></g>
+</svg></figure>
+<p lang="de">Dabei sind zwei Bewegungen zu unterscheiden. Die <strong>Luft selbst</strong> wandert langsam: In der Trompete stehen rund 0,35 Liter, bei einem Verbrauch von 0,3 Litern pro Sekunde braucht der Atem also etwa eine Sekunde bis zum Schallbecher. Der <strong>Schall</strong> schafft dieselbe Strecke in vier Tausendstelsekunden.</p>
+<p lang="en">Two motions must be kept apart. The <strong>air itself</strong> drifts slowly: the trumpet holds about 0.35 litres, so at a flow of 0.3 litres per second your breath takes about one second to reach the bell. The <strong>sound</strong> covers the same distance in four thousandths of a second.</p>
+</section>
+
+<section id="wave">
+<h2><span lang="de">Was in der Luft schwingt</span><span lang="en">What vibrates in the air</span></h2>
+<p lang="de">Schall ist eine Druckwelle. Jedes Luftteilchen schwingt nur auf der Stelle hin und her. Was sich fortbewegt, ist das Muster aus dichteren und dünneren Zonen. Verfolge einen orangefarbenen Punkt: Er kommt nie voran.</p>
+<p lang="en">Sound is a pressure wave. Each air particle only swings back and forth on the spot. What moves along is the pattern of denser and thinner zones. Follow one orange dot: it never gets anywhere.</p>
+<figure id="fig-particles">
+<figcaption><span lang="de">Zwei Meter Luft, stark verlangsamt. Die Ausschläge sind extrem übertrieben: Bei einem lauten Ton im Raum schwingen die Teilchen nur um rund einen Tausendstelmillimeter.</span><span lang="en">Two metres of air, slowed down a lot. The swings are extremely exaggerated: for a loud note in a room the particles move by only about a thousandth of a millimetre.</span></figcaption>
+</figure>
+<p lang="de">Wellenlänge, Frequenz und Schallgeschwindigkeit hängen fest zusammen: λ = c / f. In warmer Luft ist der Schall schneller, deshalb steigt eine Trompete beim Warmspielen um knapp 3 Cent pro Grad. Ein Cent ist ein Hundertstel Halbton.</p>
+<p lang="en">Wavelength, frequency and speed of sound are tied together: λ = c / f. Sound is faster in warm air, which is why a trumpet rises by almost 3 cents per degree while warming up. One cent is a hundredth of a semitone.</p>
+</section>
+
+<section id="reflect">
+<h2><span lang="de">Warum eine Welle am offenen Ende umkehrt</span><span lang="en">Why a wave turns around at an open end</span></h2>
+<p lang="de">Dass eine Wand Schall zurückwirft, leuchtet ein. Aber auch ein offenes Ende tut das. Im Rohr kann sich Druck aufbauen, weil die Wand die Luft zusammenhält. Draußen weicht die Luft nach allen Seiten aus, der Druck bricht zusammen. Kommt ein Überdruck am Ende an, strömt die Luft mit Schwung hinaus und hinterlässt einen Unterdruck, der zurück ins Rohr läuft.</p>
+<p lang="en">It is obvious that a wall reflects sound. But an open end does so too. Inside the tube pressure can build up because the wall holds the air together. Outside, the air escapes in all directions and the pressure collapses. When high pressure arrives at the end, air rushes out, overshoots, and leaves low pressure behind, which travels back into the tube.</p>
+<figure id="fig-pulse">
+<figcaption><span lang="de">Ein Druckpuls im Rohr, stark verlangsamt. Links sitzen die Lippen: Sie sind fast immer nahezu geschlossen und wirken wie eine Wand.</span><span lang="en">A pressure pulse in a tube, slowed down a lot. The lips are on the left: they are nearly closed almost all the time and act like a wall.</span></figcaption>
+</figure>
+<p lang="de">In einer Trompete dauert der Weg hin und zurück knapp 9 Millisekunden. So lange spielen die Lippen beim Ansatz blind. Beim notierten c′ sind das zwei Schwingungen, beim c‴ schon acht. Auch deshalb sind hohe Einsätze so heikel: Die Lippen müssen die Tonhöhe erst einmal allein treffen.</p>
+<p lang="en">In a trumpet the trip there and back takes just under 9 milliseconds. During an attack the lips play blind for that long. For written C4 that is two vibrations, for C6 already eight. This is one reason why high entries are so delicate: at first the lips must find the pitch on their own.</p>
+</section>
+
+<section id="standing">
+<h2><span lang="de">Stehende Wellen</span><span lang="en">Standing waves</span></h2>
+<p lang="de">Laufen eine hin- und eine zurücklaufende Welle gleicher Frequenz durcheinander, entsteht ein Muster, das auf der Stelle schwingt. Es passt nur bei bestimmten Frequenzen ins Rohr: An den Lippen muss der Druck maximal schwanken, am offenen Ende fast gar nicht.</p>
+<p lang="en">When a forward and a returning wave of the same frequency overlap, they form a pattern that oscillates in place. It fits the tube only at certain frequencies: at the lips the pressure must swing the most, at the open end hardly at all.</p>
+<figure id="fig-standing">
+<figcaption><span lang="de">Einfaches zylindrisches Rohr, so lang wie die Trompete (1,39 m), links geschlossen, rechts offen.</span><span lang="en">Plain cylindrical tube as long as the trumpet (1.39 m), closed on the left, open on the right.</span></figcaption>
+</figure>
+<p lang="de">Das Ergebnis ist ernüchternd: Ein solches Rohr hat nur das 1-, 3-, 5-, 7-fache seiner tiefsten Frequenz. Musikalisch ist das fast unbrauchbar. Eine Trompete liefert dagegen 2, 3, 4, 5, 6 … Wie wird aus dem einen das andere?</p>
+<p lang="en">The result is sobering: such a tube offers only 1, 3, 5, 7 times its lowest frequency. That is almost useless for music. A trumpet gives 2, 3, 4, 5, 6 … instead. How does one become the other?</p>
+</section>
+
+<section id="build">
+<h2><span lang="de">Vom Rohr zur Trompete</span><span lang="en">From tube to trumpet</span></h2>
+<p lang="de">Die Antwort steckt in der Form. Die Kurven unten zeigen, wie stark die Luftsäule bei jeder Frequenz auf die Lippen zurückwirkt. Jede Spitze ist eine Resonanz. Die Zahl darüber sagt, wo sie im Raster der Naturtöne liegt.</p>
+<p lang="en">The answer lies in the shape. The curves below show how strongly the air column acts back on the lips at each frequency. Every peak is a resonance. The number above it says where it lies on the grid of natural notes.</p>
+<figure id="fig-build">
+<figcaption><span lang="de">Berechnete Eingangsimpedanz (in MPa·s/m³) für drei Baustufen gleicher Länge. Die Skala der untersten Kurve ist doppelt so groß.</span><span lang="en">Computed input impedance (in MPa·s/m³) for three stages of construction of equal length. The scale of the bottom curve is twice as large.</span></figcaption>
+</figure>
+<ol lang="de"><li><strong>Nur Rohr:</strong> 0,5 – 1,6 – 2,7 – 3,7 … Nichts liegt auf dem Raster.</li><li><strong>Mit Schallbecher:</strong> Lange Wellen kehren schon früh im Becher um. Für sie ist die Trompete kürzer, die tiefen Resonanzen rutschen nach oben.</li><li><strong>Mit Mundstück und Mundrohr:</strong> Die tiefen Resonanzen steigen noch etwas, die hohen sinken. Nun liegen 2, 3, 4, 5 … fast genau richtig, und die mittleren Resonanzen sind viel kräftiger.</li></ol>
+<ol lang="en"><li><strong>Tube only:</strong> 0.5 – 1.6 – 2.7 – 3.7 … Nothing sits on the grid.</li><li><strong>With bell:</strong> long waves turn around early in the bell. For them the trumpet is shorter, so the low resonances move up.</li><li><strong>With mouthpiece and leadpipe:</strong> the low resonances rise a little further, the high ones sink. Now 2, 3, 4, 5 … are almost exactly right, and the middle resonances are much stronger.</li></ol>
+<p lang="de">Nur die erste Resonanz bleibt übrig. Sie liegt mit 82 Hz etwa einen Tritonus unter der 1 des Rasters und passt zu nichts. Trompeter spielen sie normalerweise nicht. Den Bau einer Trompete kann man als Kunst verstehen, alle übrigen Resonanzen in eine Reihe zu bringen.</p>
+<p lang="en">Only the first resonance is left over. At 82 Hz it lies about a tritone below the 1 of the grid and fits nothing. Players do not normally use it. Building a trumpet can be seen as the art of lining up all the others.</p>
+</section>
+
+<section id="bell">
+<h2><span lang="de">Der Schallbecher als Spiegel</span><span lang="en">The bell as a mirror</span></h2>
+<p lang="de">Der Schallbecher hat zwei Aufgaben, die sich widersprechen: Er soll Schall hinauslassen und zugleich genug zurückwerfen, damit im Rohr eine starke stehende Welle bleibt. Er löst das nach Frequenz. Je stärker sich das Rohr krümmt, desto höher muss eine Frequenz sein, um dort noch als Welle voranzukommen. Eine tiefe Welle erreicht diesen Punkt früh, dringt noch ein Stück ein, klingt ab und kehrt um.</p>
+<p lang="en">The bell has two conflicting jobs: it should let sound out, yet reflect enough to keep a strong standing wave in the tube. It solves this by frequency. The more sharply the tube flares, the higher a frequency must be to travel on as a wave. A low wave reaches that point early, penetrates a little further, fades and turns back.</p>
+<figure id="fig-bell">
+<figcaption><span lang="de">Oben: Druck in den letzten 44 cm der Trompete. Unten: Welche Frequenz an welcher Stelle mindestens nötig ist. Die gestrichelte Linie markiert den Umkehrpunkt.</span><span lang="en">Top: pressure in the last 44 cm of the trumpet. Bottom: the minimum frequency needed at each position. The dashed line marks the turning point.</span></figcaption>
+</figure>
+<p lang="de">Der Berg reicht bis etwa 1500 Hz. Darüber wirft der Becher fast nichts mehr zurück. Dann verhält sich die Trompete wie ein Megafon, und die Lippen bekommen keine Hilfe mehr von der Luftsäule. Das ist der physikalische Grund, warum die ganz hohe Lage so anstrengend ist.</p>
+<p lang="en">The hill reaches about 1500 Hz. Above that the bell reflects almost nothing. The trumpet then behaves like a megaphone, and the lips get no more help from the air column. That is the physical reason why the extreme high register is so demanding.</p>
+<details>
+<summary><span lang="de">Genauer</span><span lang="en">In more detail</span></summary>
+<p lang="de">Aus der Webster-Gleichung für ein Rohr mit Radius r(x) folgt für ψ = r·p die Gleichung ψ″ + (k² − r″/r)·ψ = 0. Sie hat dieselbe Form wie die Schrödinger-Gleichung für ein Teilchen vor einem Potentialberg. Wo r″/r größer als k² ist, gibt es keine laufende Welle, sondern nur einen abklingenden Ausläufer, durch den etwas Energie „hindurchtunnelt“. Weil die Wellenfronten im Becher gewölbt sind, wird x hier entlang der Wand gemessen (Hélie 2003). Mit ebenen Wellenfronten käme die Barriere hier fälschlich auf fast 10 kHz statt 1,5 kHz.</p>
+<p lang="en">For a tube of radius r(x), Webster's equation becomes ψ″ + (k² − r″/r)·ψ = 0 for ψ = r·p. It has the same form as Schrödinger's equation for a particle facing a potential hill. Where r″/r exceeds k² there is no travelling wave, only a decaying tail through which some energy “tunnels”. Because wavefronts in the bell are curved, x is measured along the wall here (Hélie 2003). Flat wavefronts would wrongly put the barrier here at almost 10 kHz instead of 1.5 kHz.</p>
+</details>
+</section>
+
+<section id="mouthpiece">
+<h2><span lang="de">Was das Mundstück tut</span><span lang="en">What the mouthpiece does</span></h2>
+<p lang="de">Der Kessel ist ein kleiner Luftvorrat, die enge Bohrung dahinter ein Pfropfen träger Luft. Zusammen verhalten sie sich wie eine Flasche, über deren Hals man bläst: Sie haben einen Eigenton. Schlägt man das Mundstück mit der Öffnung in die Handfläche, hört man ihn als „Plopp“.</p>
+<p lang="en">The cup is a small reservoir of air; the narrow throat behind it holds a plug of sluggish air. Together they behave like a bottle you blow across: they have a note of their own. Slap the rim against your palm and you hear it as a “pop”.</p>
+<figure id="fig-mouthpiece">
+<figcaption><span lang="de">Verändere das Mundstück und beobachte die ganze Kurve. Extreme Werte sind Absicht: Sie zeigen, wohin die Reise geht.</span><span lang="en">Change the mouthpiece and watch the whole curve. Extreme values are intentional: they show the direction of the effect.</span></figcaption>
+</figure>
+<p lang="de">Rund um den Eigenton hebt das Mundstück die Resonanzen an, deshalb sind die Spitzen zwischen etwa 450 und 800 Hz am höchsten. Gleichzeitig verschiebt es sie: Für hohe Töne wirkt der Kessel wie ein zusätzliches Stück Rohr. Ein tieferer Kessel lässt darum die tiefsten Resonanzen fast unverändert und senkt die mittleren deutlich. Ein Mundstück ist also nicht nur eine Frage der Bequemlichkeit, es verstimmt oder stimmt das ganze Instrument.</p>
+<p lang="en">Around its own note the mouthpiece boosts the resonances, which is why the peaks between about 450 and 800 Hz are tallest. It also shifts them: for high notes the cup acts like an extra piece of tube, so a deeper cup leaves the lowest resonances almost unchanged and clearly lowers the middle ones. A mouthpiece is therefore not just a matter of comfort; it tunes or detunes the whole instrument.</p>
+</section>
+
+<section id="impedance">
+<h2><span lang="de">Die Landkarte der Trompete</span><span lang="en">The map of the trumpet</span></h2>
+<p lang="de">Akustiker fassen eine Trompete in einer Kurve zusammen, der <strong>Eingangsimpedanz</strong>. Sie sagt, wie viel Druck im Mundstück entsteht, wenn man Luft mit einer bestimmten Frequenz hineinpumpt. Auf den Spitzen antwortet das Rohr mit kräftigem Druck: Dort finden die Lippen Halt. In den Tälern antwortet es kaum.</p>
+<p lang="en">Acousticians sum up a trumpet in one curve, the <strong>input impedance</strong>. It says how much pressure appears in the mouthpiece when air is pumped in at a given frequency. On the peaks the tube answers with strong pressure: there the lips find support. In the valleys it hardly answers at all.</p>
+<figure id="fig-explore">
+<figcaption><span lang="de">Klicke in die Kurve oder wähle eine Resonanz. Unten siehst du die zugehörige Welle im abgewickelten Rohr. Beim Anhören klingt ein synthetischer Ton dieser Frequenz.</span><span lang="en">Click on the curve or choose a resonance. Below you see the matching wave in the unrolled tube. “Listen” plays a synthetic tone at that frequency.</span></figcaption>
+</figure>
+<p lang="de">Zähle die Druckbäuche: Resonanz 4 hat vier, wenn man den am Mundstück mitzählt. Achte auch darauf, wie die Welle bei höheren Resonanzen immer weiter in den Schallbecher hineinreicht.</p>
+<p lang="en">Count the pressure maxima: resonance 4 has four, including the one at the mouthpiece. Also notice how the wave reaches further into the bell for higher resonances.</p>
+</section>
+
+<section id="lips">
+<h2><span lang="de">Die Lippen als Ventil</span><span lang="en">The lips as a valve</span></h2>
+<p lang="de">Die Lippen sind Masse und Feder zugleich. Der Druck im Mund schiebt sie auf, ihre Spannung zieht sie zu. Allein wären sie bald in Ruhe. Damit sie weiterschwingen, muss der Druck im Mundstück im richtigen Moment nachhelfen, wie bei einer Schaukel. Das gelingt nur knapp oberhalb der Eigenfrequenz der Lippen und nur nahe einer Resonanz des Rohrs.</p>
+<p lang="en">The lips are mass and spring at once. Mouth pressure pushes them open, their tension pulls them shut. On their own they would soon come to rest. To keep them going, the pressure in the mouthpiece must help at the right moment, as with a swing. This works only slightly above the natural frequency of the lips, and only near a resonance of the tube.</p>
+<figure id="fig-lips">
+<figcaption><span lang="de">Echte Simulation: Lippen, Luftstrom und Luftsäule werden gemeinsam berechnet. Wähle einen Naturton oder verstelle Spannung und Druck. Rot ist Überdruck, Blau Unterdruck.</span><span lang="en">A real simulation: lips, air flow and air column are computed together. Choose a natural note, or change tension and pressure. Red is high pressure, blue is low pressure.</span></figcaption>
+</figure>
+<ul lang="de"><li><strong>Zu wenig Druck:</strong> kein Ton. Die Schwelle wächst mit der Tonhöhe. Gemessen wurden etwa 4 bis 8 Pascal pro Hertz.</li><li><strong>Mehr Spannung:</strong> Der Ton gleitet nicht einfach nach oben, er springt auf die nächste Resonanz. So entstehen Naturtöne ohne Ventile.</li><li><strong>Lauter:</strong> Die Lippen schließen in jeder Schwingung ganz. Der Luftstrom wird zur Folge scharfer Stöße, und damit kommen Obertöne ins Spiel.</li></ul>
+<ul lang="en"><li><strong>Too little pressure:</strong> no note. The threshold grows with pitch. Measured values are about 4 to 8 pascals per hertz.</li><li><strong>More tension:</strong> the note does not simply slide up, it jumps to the next resonance. This is how natural notes arise without valves.</li><li><strong>Louder:</strong> the lips close completely in every cycle. The air flow becomes a series of sharp puffs, and that brings in overtones.</li></ul>
+<p class="note" lang="de"><strong>Grenze des Modells:</strong> Hier schwingt jede Lippe nur in einer Richtung. Dieses einfache Modell trifft Schwelle, Druck und Luftverbrauch gut, spielt aber zu hoch, je nach Lage um knapp einen bis anderthalb Halbtöne. Echte Lippen bewegen sich nach vorn und nach oben zugleich. Bläser spielen näher an der Resonanz und können den Ton darüber und darunter ziehen, wie Messungen an der Posaune zeigen.</p>
+<p class="note" lang="en"><strong>Limit of the model:</strong> here each lip moves in one direction only. This simple model gets threshold, pressure and air use about right, but it plays too sharp, by just under one to one and a half semitones depending on register. Real lips move forward and upward at the same time. Players sound closer to the resonance and can bend the note above and below it, as measurements on trombones show.</p>
+<details>
+<summary><span lang="de">Genauer</span><span lang="en">In more detail</span></summary>
+<p lang="de">Lippe: ḧ + (ω/Q)·ḣ + ω²·(h − H) = (p<sub>Mund</sub> − p)/μ. Luftstrom nach Bernoulli: u = b·h·√(2·(p<sub>Mund</sub> − p)/ρ). Luftsäule: p folgt aus u über die Impedanz, dargestellt als Summe von 13 Eigenschwingungen. Geschlossene Lippen sind steifer und stark gedämpft. Das Modell heißt „outward-striking“: Höherer Druck im Mund öffnet das Ventil, anders als beim Klarinettenblatt.</p>
+<p lang="en">Lip: ḧ + (ω/Q)·ḣ + ω²·(h − H) = (p<sub>mouth</sub> − p)/μ. Air flow after Bernoulli: u = b·h·√(2·(p<sub>mouth</sub> − p)/ρ). Air column: p follows from u through the impedance, written as a sum of 13 modes. Closed lips are stiffer and strongly damped. The model is called “outward-striking”: higher mouth pressure opens the valve, unlike a clarinet reed.</p>
+</details>
+</section>
+
+<section id="regime">
+<h2><span lang="de">Warum manche Töne sicherer sind</span><span lang="en">Why some notes are more secure</span></h2>
+<p lang="de">Ein lauter Ton besteht aus vielen Teiltönen: dem Grundton und seinen Vielfachen. Treffen mehrere davon auf Resonanzen, helfen alle mit, die Lippen im Takt zu halten. Arthur Benade nannte das ein „Regime“ zusammenarbeitender Resonanzen.</p>
+<p lang="en">A loud note consists of many partials: the fundamental and its multiples. If several of them meet resonances, all of them help to keep the lips in step. Arthur Benade called this a “regime” of cooperating resonances.</p>
+<figure id="fig-regime">
+<figcaption><span lang="de">Orange: die Teiltöne des gewählten Tons auf der Impedanzkurve. Je höher der Punkt, desto mehr Unterstützung.</span><span lang="en">Orange: the partials of the chosen note on the impedance curve. The higher the dot, the more support.</span></figcaption>
+</figure>
+<p lang="de">Das notierte g′ sitzt besonders fest, weil sein zweiter Teilton auf die höchste Spitze trifft. Das hohe c‴ steht dagegen fast allein da. Und der <strong>Pedalton</strong> ist ein Kuriosum: Für seinen Grundton gibt es gar keine Resonanz. Er lebt nur davon, dass die Resonanzen 2, 3, 4 … genau seinen Abstand haben. Im Klang fehlt der Grundton fast völlig, das Ohr ergänzt ihn.</p>
+<p lang="en">Written G4 is especially secure because its second partial meets the tallest peak. High C6, by contrast, stands almost alone. And the <strong>pedal note</strong> is a curiosity: there is no resonance at all for its fundamental. It exists only because resonances 2, 3, 4 … are spaced by exactly its frequency. The fundamental is almost absent from the sound; the ear fills it in.</p>
+</section>
+
+<section id="valves">
+<h2><span lang="de">Ventile und ihr eingebauter Fehler</span><span lang="en">Valves and their built-in error</span></h2>
+<p lang="de">Ventile schalten zusätzliches Rohr in den zylindrischen Teil. Das zweite senkt um einen Halbton, das erste um zwei, das dritte um drei. Ein Halbton braucht immer 5,9 Prozent mehr Länge, und genau da liegt das Problem: Ist das Rohr durch ein Ventil schon länger, sind 5,9 Prozent auch mehr Zentimeter. Das nächste Ventil weiß davon nichts und ist zu kurz.</p>
+<p lang="en">Valves add tube to the cylindrical section. The second lowers the pitch by one semitone, the first by two, the third by three. A semitone always takes 5.9 per cent more length, and there lies the problem: once one valve has lengthened the tube, 5.9 per cent is more centimetres. The next valve knows nothing about this and is too short.</p>
+<figure id="fig-valves">
+<figcaption><span lang="de">Alle Töne von fis bis c‴ mit Standardgriff, verglichen mit gleichstufiger Stimmung. Gerechnet für eine ideale Trompete mit exakten Naturtönen und einzeln exakt gestimmten Ventilen. Klicke auf einen Punkt.</span><span lang="en">All notes from F♯3 to C6 with standard fingerings, compared with equal temperament. Computed for an ideal trumpet with exact natural notes and valves that are each exactly in tune alone. Click on a dot.</span></figcaption>
+</figure>
+<p lang="de">Der Ausreißer kommt daher, dass sich der Fehler summiert: cis′ mit allen drei Ventilen ist rund einen Viertelton zu hoch, d′ etwa ein Drittel eines Halbtons. Dafür gibt es den Zug am dritten Ventil. Umgekehrt ist e″ zu tief, weil der fünfte Naturton von Natur aus 14 Cent unter der temperierten Terz liegt. Echte Instrumente verteilen diese Fehler etwas anders, und gute Spieler gleichen sie aus.</p>
+<p lang="en">The outliers appear because the error adds up: C♯4 with all three valves is about a quarter-tone sharp, D4 about a third of a semitone. That is what the third-valve slide is for. Conversely E5 is flat, because the fifth natural note lies 14 cents below the tempered third by nature. Real instruments distribute these errors a little differently, and good players correct them.</p>
+<details>
+<summary><span lang="de">Genauer</span><span lang="en">In more detail</span></summary>
+<p lang="de">Aus dem akustischen Modell folgen für die drei Ventile Rohrlängen von 17,8, 8,6 und 27,5 cm. HyperPhysics nennt nach Backus 17,9, 8,6 und 27,8 cm. Der siebte Naturton (31 Cent zu tief) fehlt in der Grafik, weil er in der Praxis nicht benutzt wird.</p>
+<p lang="en">The acoustic model gives tube lengths of 17.8, 8.6 and 27.5 cm for the three valves. HyperPhysics, after Backus, gives 17.9, 8.6 and 27.8 cm. The seventh natural note (31 cents flat) is missing from the chart because it is not used in practice.</p>
+</details>
+</section>
+
+<section id="loud">
+<h2><span lang="de">Warum es laut schmettert</span><span lang="en">Why it blares when loud</span></h2>
+<p lang="de">Bisher galt: doppelt so laut heißt gleiche Form, nur größer. Bei einer laut gespielten Trompete stimmt das nicht mehr. Im Mundstück schwankt der Druck dann um mehrere Kilopascal, einige Prozent des Luftdrucks. In den Druckspitzen ist die Luft wärmer und bewegt sich zusätzlich vorwärts. Die Spitzen laufen deshalb schneller als die Täler: bei 5 kPa um rund 15 Meter pro Sekunde. Auf dem Weg durchs Rohr holen sie auf, und die Flanke wird immer steiler.</p>
+<p lang="en">So far, twice as loud meant the same shape, only bigger. In a loudly played trumpet this no longer holds. The pressure in the mouthpiece then swings by several kilopascals, a few per cent of atmospheric pressure. In the crests the air is warmer and also moves forward. The crests therefore travel faster than the troughs: by about 15 metres per second at 5 kPa. On the way through the tube they catch up, and the front gets steeper and steeper.</p>
+<figure id="fig-steepen">
+<figcaption><span lang="de">Eine Druckwelle vor und nach dem Weg durchs Rohr (Ton: notiertes c′). Die Wellenform ist ein vereinfachter Puls, die Aufsteilung wird exakt berechnet. Hör dir beide an.</span><span lang="en">A pressure wave before and after its trip through the tube (note: written C4). The waveform is a simplified pulse; the steepening is computed exactly. Listen to both.</span></figcaption>
+</figure>
+<p lang="de">Eine steile Flanke bedeutet viele hohe Teiltöne, und gerade die lässt der Schallbecher am besten hinaus. So entsteht der metallische Glanz eines Fortissimo. Steigt der Druck schneller als etwa 47 kPa pro Millisekunde, also zum Beispiel um 5 kPa in einer Zehntelmillisekunde, bildet sich noch im Rohr eine <strong>Stoßwelle</strong>. Bei Posaune und Trompete hat man solche Stoßwellen gemessen und fotografiert.</p>
+<p lang="en">A steep front means many high partials, and those are exactly what the bell lets out best. This creates the metallic brilliance of a fortissimo. If the pressure rises faster than about 47 kPa per millisecond, for example by 5 kPa in a tenth of a millisecond, a <strong>shock wave</strong> forms inside the tube. Such shock waves have been measured and photographed on trombones and trumpets.</p>
+<p lang="de">Der Effekt braucht ein langes, enges Rohr. Im Flügelhorn weitet sich das Rohr viel früher, die Welle wird dabei schwächer und steilt sich weniger auf. Darum bleibt es auch laut eher weich.</p>
+<p lang="en">The effect needs a long, narrow tube. In a flugelhorn the tube widens much earlier, the wave weakens and steepens less. That is why it stays mellow even when loud.</p>
+<details>
+<summary><span lang="de">Genauer</span><span lang="en">In more detail</span></summary>
+<p lang="de">Lokale Ausbreitungsgeschwindigkeit: c + (γ+1)/2 · p/(ρc). Stoßabstand: x = 2ρc³ / ((γ+1) · (dp/dt)<sub>max</sub>). Für das sich weitende Rohr wird die Strecke mit z = ∫ D₀/D(x) dx umgerechnet: Aus 1,30 m ab dem Mundrohr werden so 0,88 m. Verluste an der Rohrwand sind nicht enthalten, in Wirklichkeit ist die Aufsteilung daher etwas schwächer.</p>
+<p lang="en">Local propagation speed: c + (γ+1)/2 · p/(ρc). Shock distance: x = 2ρc³ / ((γ+1) · (dp/dt)<sub>max</sub>). For the widening tube the distance is converted with z = ∫ D₀/D(x) dx: the 1.30 m from the leadpipe onwards become 0.88 m. Wall losses are not included, so real steepening is somewhat weaker.</p>
+</details>
+</section>
+
+<section id="energy">
+<h2><span lang="de">Wohin die Energie geht</span><span lang="en">Where the energy goes</span></h2>
+<p lang="de">Selbst ein Fortissimo ist erstaunlich wenig Leistung. Der größte Teil der Atemenergie geht schon an den Lippen in Wirbeln verloren. Von der Schallenergie, die in die Luftsäule gelangt, bleibt wiederum das meiste im Rohr: Reibung und Wärmeleitung an der Wand verzehren sie.</p>
+<p lang="en">Even a fortissimo is surprisingly little power. Most of the breath's energy is lost to turbulence right behind the lips. Of the acoustic energy that does enter the air column, most stays in the tube: friction and heat conduction at the wall consume it.</p>
+<figure id="fig-energy">
+<figcaption><span lang="de">Anteil der Schallenergie in der Luftsäule, der den Schallbecher verlässt, wenn der Ton genau auf der jeweiligen Resonanz liegt (berechnet).</span><span lang="en">Share of the acoustic energy in the air column that leaves through the bell when the note sits exactly on the given resonance (computed).</span></figcaption>
+</figure>
+<p lang="de">Insgesamt wurden für Trompeten Wirkungsgrade zwischen 0,01 und 1 Prozent gemessen, bezogen auf die Leistung des Atems. Der beste Fall sind hohe, laute Töne. Schon 30 Milliwatt Schall ergeben in einem Meter Abstand etwa 94 Dezibel, wenn sie sich gleichmäßig verteilen, und direkt vor dem Becher mehr. Hohe Teiltöne bündelt der Becher nach vorn: Sobald die Wellenlänge kleiner ist als sein Umfang (ab etwa 900 Hz), klingt die Trompete vor dem Becher deutlich heller als daneben.</p>
+<p lang="en">Overall efficiencies between 0.01 and 1 per cent of breath power have been measured on trumpets. High, loud notes do best. Just 30 milliwatts of sound give about 94 decibels at one metre if spread evenly, and more directly in front of the bell. The bell focuses high partials forward: once the wavelength is smaller than its circumference (from about 900 Hz), a trumpet sounds clearly brighter in front of the bell than beside it.</p>
+</section>
+
+<section id="myths">
+<h2><span lang="de">Oft gehört, und was stimmt</span><span lang="en">Often heard, and what is true</span></h2>
+<dl class="myths">
+<dt><span lang="de">„Das Blech schwingt und macht den Ton.“</span><span lang="en">“The brass vibrates and makes the sound.”</span></dt>
+<dd><span lang="de">Der Ton entsteht in der Luftsäule. Das Blech schwingt mit, und das hat einen kleinen, messbaren Einfluss: Bedämpft man den Schallbecher, ändert sich die Übertragung in der Größenordnung von 1 dB. Wie viel davon Hörer im Alltag bemerken, wird weiter untersucht.</span><span lang="en">The sound is made in the air column. The brass does vibrate along, with a small, measurable effect: damping the bell changes the transmission by something of the order of 1 dB. How much of that listeners notice in practice is still being studied.</span></dd>
+<dt><span lang="de">„Man muss schnelle Luft durchs Instrument schicken.“</span><span lang="en">“You must send fast air through the instrument.”</span></dt>
+<dd><span lang="de">Schnell ist die Luft nur im Lippenspalt: bei 4 kPa rund 80 Meter pro Sekunde. Im Rohr sind es wenige Meter pro Sekunde. Wer „schnelle Luft“ sagt, meint meist hohen Blasdruck, und der ist tatsächlich entscheidend.</span><span lang="en">Air is fast only in the gap between the lips: about 80 metres per second at 4 kPa. In the tube it moves at a few metres per second. “Fast air” usually means high blowing pressure, and that really is decisive.</span></dd>
+<dt><span lang="de">„Für hohe Töne muss man den Rachenraum auf den Ton stimmen.“</span><span lang="en">“For high notes you must tune your vocal tract to the note.”</span></dt>
+<dd><span lang="de">In einer Messung an sieben Trompetern fand sich keine solche gezielte Abstimmung. Der Rachenraum hat eigene Resonanzen, sie sind aber meist viel schwächer als die der Trompete. Erst oberhalb von etwa 1 kHz werden sie vergleichbar.</span><span lang="en">A study of seven trumpet players found no such systematic tuning. The vocal tract has resonances of its own, but they are usually much weaker than those of the trumpet. Only above about 1 kHz do they become comparable.</span></dd>
+</dl>
+</section>
+
+<section id="model">
+<h2><span lang="de">Wie verlässlich ist das alles?</span><span lang="en">How reliable is all this?</span></h2>
+<p lang="de">Fast alle Kurven auf dieser Seite werden in deinem Browser berechnet, nicht gezeichnet. Bohrung, Becherweite, Mundrohr und Mundstückbohrung stammen aus veröffentlichten Maßen. Drei Formdetails, die nirgends veröffentlicht sind, wurden so gewählt, dass die Resonanzen zu einer gemessenen Trompete passen. Der Vergleich:</p>
+<p lang="en">Almost all curves on this page are computed in your browser, not drawn. Bore, bell diameter, leadpipe and throat come from published dimensions. Three details of shape that are not published anywhere were chosen so that the resonances fit a measured trumpet. The comparison:</p>
+<figure id="fig-check">
+<figcaption><span lang="de">Resonanzen einer B-Trompete, gemessen von Chen, Smith und Wolfe (2012, aus der Abbildung abgelesen, etwa ±5 Hz) und im Modell bei 25 °C.</span><span lang="en">Resonances of a B♭ trumpet, measured by Chen, Smith and Wolfe (2012, read off their figure, about ±5 Hz) and in the model at 25 °C.</span></figcaption>
+</figure>
+<ul lang="de"><li>Der Rechenkern stimmt unterhalb von 900 Hz auf 1 Cent mit OpenWind überein, einem unabhängigen Programm des Forschungsinstituts Inria.</li><li>Die Aufsteilung lauter Wellen trifft die exakte mathematische Lösung (Fubini, danach Sägezahn).</li><li>Außer in der Vergleichstabelle rechnet die Seite mit 30 °C warmer, trockener Luft. Echter Atem ist feucht und kühlt im Rohr ab, das verschiebt alles um wenige Cent.</li><li>Krümmungen, Ventilübergänge und Undichtigkeiten sind nicht enthalten.</li><li>Das Lippenmodell ist stark vereinfacht. Es erklärt das Prinzip, sagt aber keine einzelne Person voraus.</li></ul>
+<ul lang="en"><li>Below 900 Hz the acoustics code agrees to within 1 cent with OpenWind, an independent program by the research institute Inria.</li><li>The steepening of loud waves matches the exact mathematical solution (Fubini, then sawtooth).</li><li>Except in the comparison table, the page assumes dry air at 30 °C. Real breath is humid and cools along the tube, which shifts everything by a few cents.</li><li>Bends, valve passages and leaks are not included.</li><li>The lip model is strongly simplified. It explains the principle but does not predict any individual player.</li></ul>
+</section>
+
+<section id="sources">
+<h2><span lang="de">Quellen</span><span lang="en">Sources</span></h2>
+<ul class="sources">
+<li><a href="https://ccrma.stanford.edu/marl/Benade/documents/Benade-Trumpet-1973.pdf">Benade, A. H. (1973): Trumpet Acoustics</a></li>
+<li><a href="https://doi.org/10.1121/10.0001466">Boutin, H., Smith, J., Wolfe, J. (2020): Trombone lip mechanics with inertive and compliant loads. JASA 147</a></li>
+<li><a href="https://dael.euracoustics.org/confs/fa2023/data/articles/000481.pdf">Campbell, M., Myers, A. (2023): The contributions of Joël Gilbert to the understanding of “brassiness”. Forum Acusticum</a></li>
+<li><a href="https://www.phys.unsw.edu.au/jw/reprints/TrumpetTract.pdf">Chen, J.-M., Smith, J., Wolfe, J. (2012): Do trumpet players tune resonances of the vocal tract? JASA 131</a></li>
+<li><a href="https://www.phys.unsw.edu.au/music/people/publications/Fletcheretal1999.pdf">Fletcher, N. H., Tarnopolsky, A. (1999): Blowing pressure, power, and spectrum in trumpet playing. JASA 105</a></li>
+<li>Hirschberg, A. et al. (1996): Shock waves in trombones. JASA 99, 1754–1758</li>
+<li><a href="https://hyperphysics.gsu.edu/hbase/Music/trumpet.html">HyperPhysics: The Trumpet</a></li>
+<li><a href="https://doi.org/10.1121/1.3493457">Kausel, W., Zietlow, D. W., Moore, T. R. (2010): Influence of wall vibrations on the sound of brass wind instruments. JASA 128</a></li>
+<li><a href="https://arxiv.org/abs/2112.08751">Mattéoli, R. et al. (2021): Minimal blowing pressure allowing periodic oscillations in a model of bass brass instruments</a></li>
+<li><a href="https://gitlab.inria.fr/openwind/openwind">OpenWind, Inria</a></li>
+<li><a href="https://pure.psu.edu/en/publications/schlieren-imaging-of-shock-waves-from-a-trumpet/">Pandya, B. H., Settles, G. S., Miller, J. D. (2003): Schlieren imaging of shock waves from a trumpet. JASA 114</a></li>
+<li><a href="https://www.phys.unsw.edu.au/jw/brassacoustics.html">Wolfe, J.: Brass instrument (lip reed) acoustics, UNSW Sydney</a></li>
+<li><a href="https://newt.phys.unsw.edu.au/jw/air-speed.html">Wolfe, J.: Air speed and blowing pressure, UNSW Sydney</a></li>
+</ul>
+</section>
+
+</main>
+</div>
+</body>
+</html>
