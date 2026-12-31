@@ -1,9 +1,10 @@
-// Numbers used in the text about mouthpiece shapes, valve positions and bends.
+// Numbers used in the text about temperature, mouthpiece shapes, valve positions and bends.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { instrument, sweep, peaks } from '../src/physics/acoustics.js';
 import { trumpetBore, volume, pressureShare, VALVES_AT } from '../src/physics/trumpet.js';
 import { bendCents } from '../src/physics/bore.js';
+import { air } from '../src/physics/air.js';
 
 const O = { T: 30, tol: 0.04 };
 const run = (d, extra = 0) => peaks(sweep(instrument(trumpetBore(extra, d), O), 40, 1300, 2));
@@ -39,4 +40,10 @@ test('wide bends shift a whole trumpet by about a cent at most, tight ones by mu
 test('high natural notes against equal temperament', () => {
   const off = (n) => { const s = 12 * Math.log2(n); return Math.round(100 * (s - Math.round(s))); };
   assert.deepEqual([off(11), off(13)], [-49, 41]);
+});
+
+test('pitch at 0 and 35 degrees compared with 20, and expansion of the brass', () => {
+  const off = (T) => 1200 * Math.log2(air(T).c / air(20).c);
+  near(off(0), -61, 0.5); near(off(35), 43, 0.5);
+  assert.ok(1200 * Math.log2(1 + 20 * 19e-6) < 1); // brass: about 19e-6 per degree
 });
