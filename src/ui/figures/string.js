@@ -49,7 +49,7 @@ export default function string(root, redraw) {
         for (let m = 1; f(m) <= 12; m++) dot(g, X(f(m)), y, m === n ? colors.s2 : colors.s1, 5.5);
       });
       say(tr(
-        `Eigenschwingung ${n}: Die Saite klingt mit dem <b>${n}-fachen</b> ihrer tiefsten Frequenz (${num(n * F)} Hz auf der A-Saite), das Rohr mit dem <b>${2 * n - 1}-fachen</b> seiner eigenen.`,
+        `Eigenschwingung ${n}: Die Saite schwingt mit dem <b>${n}-Fachen</b> ihrer tiefsten Frequenz (${num(n * F)} Hz auf der A-Saite), das Rohr mit dem <b>${2 * n - 1}-Fachen</b> seiner eigenen.`,
         `Mode ${n}: the string sounds at <b>${n} times</b> its lowest frequency (${num(n * F)} Hz on the A string), the tube at <b>${2 * n - 1} times</b> its own.`));
     },
   };

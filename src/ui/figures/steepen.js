@@ -38,7 +38,7 @@ export default function steep(root, redraw) {
       h0.forEach((v, i) => dot(g, B.X(i + 1), B.Y(dB(v)), colors.ink2, w < 560 ? 1.6 : 2.4));
       const shock = xs < z, slope = maxSlope(w0, T) / 1e6;
       say(tr(
-        `Steilster Anstieg ${num(slope, 1)} kPa/ms. Eine Stoßwelle bräuchte dafür <b>${num(xs, xs < 10 ? 2 : 0)} m</b> Rohr, wirksam vorhanden sind <b>${num(z, 2)} m</b>. ${shock ? '<b>Es entsteht eine Stoßwelle.</b>' : 'Es entsteht keine Stoßwelle.'}`,
+        `Steilster Anstieg ${num(slope, 1)} kPa/ms. Für eine Stoßwelle wären <b>${num(xs, xs < 10 ? 2 : 0)} m</b> Rohr nötig, wirksam sind hier <b>${num(z, 2)} m</b>. ${shock ? '<b>Es entsteht eine Stoßwelle.</b>' : 'Es entsteht keine Stoßwelle.'}`,
         `Steepest rise ${num(slope, 1)} kPa/ms. A shock wave would need <b>${num(xs, xs < 10 ? 2 : 0)} m</b> of tube; <b>${num(z, 2)} m</b> are effectively available. ${shock ? '<b>A shock wave forms.</b>' : 'No shock wave forms.'}`));
     },
   };

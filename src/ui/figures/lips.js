@@ -102,7 +102,7 @@ export default function lips(root, redraw) {
       if (!r.silent) text(g, tr(`${num((r.n / 44100) * 1000, 1)} ms`, `${num((r.n / 44100) * 1000, 1)} ms`), w - 12, 210 + 2 * 96 + 78, { align: 'right' });
 
       const thr = r.th ? tr(`Bei dieser Spannung beginnt der Ton ab <b>${num(r.th.pm / 1000, 1)} kPa</b>.`, `At this tension the note starts at <b>${num(r.th.pm / 1000, 1)} kPa</b>.`)
-        : tr('Mit dieser Lippenspannung spricht kein Ton an: Keine Resonanz liegt passend darüber.', 'No note speaks at this lip tension: no resonance lies suitably above it.');
+        : tr('Mit dieser Lippenspannung spricht kein Ton an, weil knapp darüber keine passende Resonanz liegt.', 'No note speaks at this lip tension: no resonance lies suitably above it.');
       if (r.silent) say(tr(`<b>Kein Ton.</b> ${thr}`, `<b>No sound.</b> ${thr}`));
       else if (!r.f) say(tr(`<b>Unregelmäßige Schwingung</b>, kein klarer Ton. ${thr}`, `<b>Irregular vibration</b>, no clear note. ${thr}`));
       else {

@@ -32,7 +32,7 @@ export default function standing(root, redraw) {
       }
       const f1 = air(30).c / (4 * Le);
       say(tr(
-        `Eigenschwingung ${m}: <b>${num((2 * m - 1) * f1)} Hz</b>, das ist das <b>${2 * m - 1}-fache</b> der tiefsten (${num(f1)} Hz).`,
+        `Eigenschwingung ${m}: <b>${num((2 * m - 1) * f1)} Hz</b>, das ist das <b>${2 * m - 1}-Fache</b> der tiefsten (${num(f1)} Hz).`,
         `Mode ${m}: <b>${num((2 * m - 1) * f1)} Hz</b>, <b>${2 * m - 1} times</b> the lowest one (${num(f1)} Hz).`));
     },
   };

@@ -29,7 +29,7 @@ export default function valves(root, redraw) {
   });
   button(bar, 'Tiefer', 'Lower', () => { i = Math.max(0, i - 1); redraw(); });
   button(bar, 'Höher', 'Higher', () => { i = Math.min(FINGERINGS.length - 1, i + 1); redraw(); });
-  button(bar, 'Erst Trompete, dann temperiert', 'Trumpet, then equal-tempered', () => {
+  button(bar, 'Erst Trompete, dann Klavier', 'Trumpet, then piano', () => {
     const e = FINGERINGS[i], f = midiToHz(e.midi - 2);
     tone(f * 2 ** (totalError(e) / 1200), plainTone(f), { seconds: 1.1 });
     tone(f, plainTone(f), { seconds: 1.1, when: 1.15, keep: true });

@@ -47,7 +47,7 @@ export default function bell(root, redraw) {
       }
       const R = bellReflection(lossless, f, a) * 100;
       say(tr(
-        `Bei ${num(f)} Hz wirft der Schallbecher <b>${num(R)} %</b> der ankommenden Schallleistung zurück, <b>${num(100 - R)} %</b> verlassen die Trompete. ${f > fcMax ? 'Die Welle läuft über die Barriere hinweg.' : ''}`,
+        `Bei ${num(f)} Hz wirft der Schallbecher <b>${num(R)} %</b> der ankommenden Schallleistung zurück, <b>${num(100 - R)} %</b> verlassen die Trompete. ${f > fcMax ? 'Die Welle kommt über den Berg hinweg.' : ''}`,
         `At ${num(f)} Hz the bell sends back <b>${num(R)}%</b> of the arriving sound power; <b>${num(100 - R)}%</b> leaves the trumpet. ${f > fcMax ? 'The wave passes over the barrier.' : ''}`));
     },
   };
