@@ -18,6 +18,7 @@ import unroll from './figures/unroll.js';
 import particles from './figures/particles.js';
 import pulse from './figures/pulse.js';
 import standing from './figures/standing.js';
+import fanfare from './figures/fanfare.js';
 import build from './figures/build.js';
 import bell from './figures/bell.js';
 import mouthpiece from './figures/mouthpiece.js';
@@ -30,7 +31,7 @@ import steepen from './figures/steepen.js';
 import energy from './figures/energy.js';
 import check from './figures/check.js';
 
-const all = { unroll, riddle, lengths, hertz, particles, mixer, pulse, string, standing, swing, echo, build, bell, mouthpiece, explore, lips, regime, valves, temperature, steepen, energy, onset, family, slide, cone, fourth, position, check };
+const all = { unroll, riddle, lengths, hertz, particles, mixer, pulse, string, standing, fanfare, swing, echo, build, bell, mouthpiece, explore, lips, regime, valves, temperature, steepen, energy, onset, family, slide, cone, fourth, position, check };
 for (const [id, f] of Object.entries(all)) register(`fig-${id}`, f);
 
 setLang(initialLang() === 'en' ? 'en' : 'de');

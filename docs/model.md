@@ -57,6 +57,8 @@ fit. The independent checks are listed below.
 - **Bends:** only a long-wave estimate (`bendCents`), not part of the impedance model.
 - **Piano strings in the puzzle:** lengths are exactly 1/n for ideal natural notes and equal thickness and
   tension. Real pianos use thicker, shorter bass strings and equal temperament (up to 31 cents off at n = 7).
+- **Fanfare:** the call uses four neighbouring notes of each series (trumpet 3-4-5-6, plain closed-open tube
+  3-5-7-9 with end correction, 30 °C). Both use the same synthetic spectrum; the tube has no mouthpiece.
 - **First figure:** tube length, width and valve tubing are to scale; the layout is simplified.
   The leadpipe is shown up to the tuning slide (30 cm), of which 23 cm are tapered,
   and the bell section from the first valve on (63 cm), of which 54 cm widen.

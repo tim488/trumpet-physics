@@ -1,13 +1,13 @@
 // Plays periodic sounds from harmonic amplitudes; everything is level-matched and quiet.
-let ctx, current;
+let ctx, current = [];
 
 export function stop() {
-  if (!current) return;
-  const { gain, osc } = current;
-  gain.gain.cancelScheduledValues(ctx.currentTime);
-  gain.gain.setTargetAtTime(0, ctx.currentTime, 0.02);
-  osc.stop(ctx.currentTime + 0.15);
-  current = null;
+  for (const { gain, osc } of current) {
+    gain.gain.cancelScheduledValues(ctx.currentTime);
+    gain.gain.setTargetAtTime(0, ctx.currentTime, 0.02);
+    osc.stop(ctx.currentTime + 0.15);
+  }
+  current = [];
 }
 
 // harmonics: amplitudes of partials 1, 2, 3, …; when = delay in seconds; to = frequency to glide to
@@ -30,5 +30,7 @@ export function tone(f, harmonics, { seconds = 1.4, level = 0.12, when = 0, keep
   gain.gain.linearRampToValueAtTime(0, t + seconds);
   osc.connect(gain).connect(ctx.destination);
   osc.start(t); osc.stop(t + seconds + 0.05);
-  current = { osc, gain };
+  const note = { osc, gain };
+  current.push(note);
+  osc.onended = () => { current = current.filter((q) => q !== note); };
 }
