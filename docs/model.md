@@ -33,7 +33,8 @@ fit. The independent checks are listed below.
 - Closed and open cylinders and energy conservation against closed formulas.
 - Steepening against the exact Fubini solution and the sawtooth (Fay) solution.
 - Lip threshold against the range measured by Fletcher & Tarnopolsky (1999).
-- Valve lengths against the values given by HyperPhysics after Backus.
+- Valve lengths against the values given by HyperPhysics after Backus: 17.8, 8.6 and 27.5 cm from the model,
+  17.9, 8.6 and 27.8 cm in the literature.
 - Echo sum against the closed response formula, and the air column driven by a sine
   against its impedance.
 - Cone equation against the full solver.
@@ -51,7 +52,9 @@ fit. The independent checks are listed below.
 - **Lip equations:** h'' + (w/Q) h' + w² (h - H) = (p_mouth - p)/mu; flow u = b h sqrt(2 (p_mouth - p)/rho); p follows
   from u through the impedance, written as a sum of 13 modes. Closed lips are stiffer and strongly damped.
 - **Steepening:** no wall losses, so it is slightly too strong. The input is a
-  simplified pulse, not a measured mouthpiece signal.
+  simplified pulse, not a measured mouthpiece signal. Local speed c + (γ+1)/2 · p/(ρc); shock distance
+  x = 2ρc³ / ((γ+1) · (dp/dt)max); the widening tube is converted with z = ∫ D0/D(x) dx, which turns the 1.30 m
+  from the leadpipe onwards into 0.88 m.
 - **Mouthpiece shapes:** the funnel is a straight cone put into the model trumpet, not a
   measured horn mouthpiece in a horn. Differences in the flow of air are not modelled.
 - **Backbore:** the model uses a straight cone. Bent profiles r = r0 + (r1 - r0)·u^e move the note of the mouthpiece

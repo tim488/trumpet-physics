@@ -92,9 +92,6 @@ button.primary:hover { opacity: .88; }
 .diagram text { fill: var(--ink); font: 600 17px system-ui, sans-serif; text-anchor: middle; }
 .diagram .sub { font-weight: 400; font-size: 14px; fill: var(--ink2); }
 
-details { margin: 18px 0; }
-summary { cursor: pointer; font-weight: 600; width: fit-content; }
-details p { color: var(--ink2); }
 .myths dt { font-weight: 600; margin-top: 22px; }
 .myths dd { margin: 4px 0 0; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
