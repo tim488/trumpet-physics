@@ -61,7 +61,7 @@ export default function temperature(root, redraw) {
             ? tr('Alle Griffe haben sich gleich weit verschoben. Stelle jetzt den Stimmzug nach.', 'All fingerings have shifted by the same amount. Now adjust the tuning slide.')
             : tr('Die offenen Töne stimmen noch nicht.', 'The open notes are not in tune yet.');
       } else if (Math.abs(moved) < 1) why = tr('Das ist die Ausgangslage mit dem normalen Ventilfehler.', 'This is the starting point with the normal valve error.');
-      else if (moved < 0) why = tr('Die offenen Töne stimmen wieder. Die gegriffenen liegen etwas tiefer als vorher, denn die Ventilstücke sind für das kürzere Rohr zu lang.', 'The open notes are in tune again. The valved ones are slightly lower than before, because the valve tubing is too long for the shorter tube.')
+      else if (moved < 0) why = tr('Die offenen Töne stimmen wieder. Die gegriffenen liegen etwas tiefer als vorher, denn im Verhältnis zum kürzeren Rohr sind die Ventilstücke jetzt länger.', 'The open notes are in tune again. The valved ones are slightly lower than before, because the valve tubing is now longer in proportion to the shorter tube.')
         + (too ? tr(' Die Ventilzüge sind schon ganz eingeschoben.', ' The valve slides are already fully in.') : '');
       else why = too
         ? tr('Die offenen Töne stimmen wieder, und alle Verhältnisse sind wie vorher. Übrig bleibt der normale Ventilfehler.', 'The open notes are in tune again, and all the proportions are as before. Only the normal valve error remains.')
@@ -72,7 +72,7 @@ export default function temperature(root, redraw) {
           ? tr(`Der ${v}. Zug ist <b>${cm} cm</b> herausgezogen, weiter geht es hier nicht. Der Griff ${name} liegt noch bei <b>${signed(left)} Cent</b>. Stelle zuerst den Stimmzug nach.`,
             `The ${nth} slide is out by <b>${cm} cm</b>, which is the limit here. Fingering ${name} is still at <b>${signed(left)} cents</b>. Adjust the tuning slide first.`)
           : more < 0.0005
-            ? tr(`Der Griff ${name} liegt bei <b>${signed(left)} Cent</b>. Er ist nicht zu hoch, und herausziehen kann ihn nur noch tiefer machen.`,
+            ? tr(`Der Griff ${name} liegt bei <b>${signed(left)} Cent</b>. Er ist nicht zu hoch, und Herausziehen macht ihn nur noch tiefer.`,
               `Fingering ${name} is at <b>${signed(left)} cents</b>. It is not sharp, and pulling a slide can only lower it further.`)
             : tr(`Der ${v}. Zug muss <b>${cm} cm</b> heraus, dann stimmt der Griff ${name}. Die anderen Griffe mit dem ${v}. Ventil werden dadurch ebenfalls tiefer. Deshalb zieht man ihn nur für einzelne Töne heraus.`,
               `The ${nth} slide has to come out by <b>${cm} cm</b>, and fingering ${name} is in tune. The other fingerings with the ${nth} valve become lower as well. That is why it is pulled out only for single notes.`));
