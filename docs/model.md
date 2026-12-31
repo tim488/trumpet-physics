@@ -7,6 +7,7 @@
 | `acoustics.js` | input impedance, pressure along the tube, energy balance | transfer matrices, Zwikker-Kosten wall losses, unflanged radiation (Dalmont, Nederveen & Joly 2001), curved wavefronts measured along the wall (Hélie 2003) |
 | `lips.js` | playing frequency, threshold, wave shapes | one mass per lip, outward-striking, Bernoulli flow, air column as a sum of modes fitted to the impedance (Velut et al. 2017, lip contact after Adachi & Sato 1996) |
 | `steepening.js` | steepening of loud waves, shock formation | simple-wave theory with Hopf-Lax solution, widening tube via stretched length |
+| `echo.js` | the introductory echo and swing figures | exact sum of echoes with a constant 15 % loss per round trip; linear pendulum with short pushes |
 | `valves.js`, `music.js` | valve lengths, fingerings, note names | arithmetic of tube length |
 
 Air is dry, 30 °C on the page and 25 °C in the comparison with the measurement.
@@ -32,6 +33,8 @@ fit. The independent checks are listed below.
 - Steepening against the exact Fubini solution and the sawtooth (Fay) solution.
 - Lip threshold against the range measured by Fletcher & Tarnopolsky (1999).
 - Valve lengths against the values given by HyperPhysics after Backus.
+- Echo sum against the closed response formula, and the air column driven by a sine
+  against its impedance.
 - Every German text has an English partner.
 
 ## Known limits
@@ -39,6 +42,10 @@ fit. The independent checks are listed below.
 - **Lips:** one direction of motion only. The model plays 80 to 140 cents above the
   resonance. Real players are closer to it and can bend to both sides
   (Boutin, Smith & Wolfe 2020).
+- **Onset figure:** the motion of the lips is prescribed (shape from the lip simulation,
+  40 cents above the resonance), because the simulated lips start from rest and take
+  more than 0.1 s to build up. Timing is reliable; the low-pressure peaks are
+  exaggerated, so the figure shows no units.
 - **Steepening:** no wall losses, so it is slightly too strong. The input is a
   simplified pulse, not a measured mouthpiece signal.
 - **Valve chart:** assumes exactly harmonic natural notes and valves that are each

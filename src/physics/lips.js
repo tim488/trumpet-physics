@@ -144,6 +144,30 @@ export function play(modes, { fLip, pm, seconds = 1, rate = 44100, over = 4, rho
   return { p, u, h, rate };
 }
 
+// Pressure answer of the air column, starting from rest. `flow(i, P)` gives the flow at
+// step i while the pressure in the mouthpiece is P.
+export function respond(modes, flow, n, rate, over = 4) {
+  const dt = 1 / (rate * over), p = new Float32Array(n), u = new Float32Array(n);
+  const m = modes.map(({ sr, si, cr, ci }) => {
+    const e = Math.exp(sr * dt), a = e * Math.cos(si * dt), b = e * Math.sin(si * dt), s2 = sr * sr + si * si;
+    const qr = ((a - 1) * sr + b * si) / s2, qi = (b * sr - (a - 1) * si) / s2;
+    return { a, b, gr: cr * qr - ci * qi, gi: cr * qi + ci * qr, x: 0, y: 0 };
+  });
+  let P = 0, U = 0;
+  for (let i = 0; i < n * over; i++) {
+    U = flow(i / over, P);
+    P = 0;
+    for (const q of m) {
+      [q.x, q.y] = [q.a * q.x - q.b * q.y + q.gr * U, q.a * q.y + q.b * q.x + q.gi * U];
+      P += 2 * q.x;
+    }
+    if (i % over === over - 1) { p[(i / over) | 0] = P; u[(i / over) | 0] = U; }
+  }
+  return { p, u };
+}
+// Flow through a lip opening h between mouth pressure pm and mouthpiece pressure p.
+export const lipFlow = (h, pm, p, rho, L = LIPS) => (h > 0 ? L.width * h * Math.sign(pm - p) * Math.sqrt((2 * Math.abs(pm - p)) / rho) : 0);
+
 // Lowest mouth pressure at which silence becomes unstable, and the frequency that
 // then starts to grow (linear stability analysis). Z: function f -> [re, im].
 export function threshold(Z, fLip, { rho = 1.17, lips = LIPS, pMax = 40000 } = {}) {

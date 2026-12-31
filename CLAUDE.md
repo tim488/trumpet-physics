@@ -5,4 +5,5 @@
 - No dependencies, no build step. Code and docs in English.
 - Figure `fig-x` in `index.html` belongs to `src/ui/figures/x.js`.
 - Run `npm test`, then look at the page in light, dark and at phone width.
+- Teaching order matters: readers start from zero, so explain a term before using it. Each chapter opens with a question (`.ask`) and ends with a take-away (`.key`).
 - Methods and limits: `docs/model.md`.
