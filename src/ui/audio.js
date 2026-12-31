@@ -10,8 +10,8 @@ export function stop() {
   current = null;
 }
 
-// harmonics: amplitudes of partials 1, 2, 3, …; when = delay in seconds
-export function tone(f, harmonics, { seconds = 1.4, level = 0.12, when = 0, keep = false } = {}) {
+// harmonics: amplitudes of partials 1, 2, 3, …; when = delay in seconds; to = frequency to glide to
+export function tone(f, harmonics, { seconds = 1.4, level = 0.12, when = 0, keep = false, to } = {}) {
   ctx ??= new AudioContext();
   ctx.resume();
   if (!keep) stop();
@@ -23,6 +23,7 @@ export function tone(f, harmonics, { seconds = 1.4, level = 0.12, when = 0, keep
   const osc = ctx.createOscillator(), gain = ctx.createGain(), t = ctx.currentTime + when;
   osc.setPeriodicWave(ctx.createPeriodicWave(re, im, { disableNormalization: true }));
   osc.frequency.value = f;
+  if (to) { osc.frequency.setValueAtTime(f, t + 0.3); osc.frequency.exponentialRampToValueAtTime(to, t + seconds - 0.3); }
   gain.gain.setValueAtTime(0, t);
   gain.gain.linearRampToValueAtTime(level, t + 0.04);
   gain.gain.setValueAtTime(level, t + seconds - 0.12);

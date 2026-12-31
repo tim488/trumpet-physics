@@ -8,7 +8,8 @@ import { radiusAt } from '../../physics/bore.js';
 
 const R1 = 0.032, R2 = 0.042, BACK = 0.32, LEAD = 0.42;
 const BENDS = [[LEAD, LEAD + Math.PI * R1, 1 / R1], [LEAD + Math.PI * R1 + BACK, LEAD + Math.PI * (R1 + R2) + BACK, 1 / R2]];
-const VALVES = [0.6, 0.635, 0.67];
+// valves in the middle of the loop, i.e. halfway along the straight lower tube
+const MID = LEAD + Math.PI * R1 + BACK / 2, VALVES = [MID - 0.035, MID, MID + 0.035];
 
 export default function unroll(root) {
   const c = canvas(root, 330, 'Trompete im richtigen Maßstab, gefaltet und abgewickelt', 'Trumpet to scale, folded and unrolled');
@@ -46,7 +47,7 @@ export default function unroll(root) {
       const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
       const x0 = Math.min(...xs) - 0.03, x1 = Math.max(...xs) + 0.03;
       const vy = pts[at(VALVES[1])][1], fold = 1 - e; // the valves need room as well
-      const y0 = Math.min(vy - 0.118 * fold, ...ys.map((y, i) => y - r[i])), y1 = Math.max(vy + 0.03 * fold, ...ys.map((y, i) => y + r[i]));
+      const y0 = Math.min(vy - 0.131 * fold, ...ys.map((y, i) => y - r[i])), y1 = Math.max(vy + 0.02 * fold, ...ys.map((y, i) => y + r[i]));
       const s = Math.min((w - 20) / (x1 - x0), (h - 110) / (y1 - y0));
       const X = (x) => w / 2 + (x - (x0 + x1) / 2) * s, Y = (y) => h / 2 + 4 + (y - (y0 + y1) / 2) * s;
       const edge = (i, side) => {
@@ -68,9 +69,9 @@ export default function unroll(root) {
           const [x, y, a] = pts[at(v)];
           g.save(); g.translate(X(x), Y(y)); g.rotate(a - Math.PI);
           g.fillStyle = colors.surface; g.strokeStyle = colors.brass; g.lineWidth = 1.8;
-          g.beginPath(); g.roundRect(-0.0115 * s, -0.095 * s, 0.023 * s, 0.125 * s, 3); g.fill(); g.stroke();
-          g.beginPath(); g.roundRect(-0.008 * s, -0.118 * s, 0.016 * s, 0.006 * s, 2); g.fillStyle = colors.brass; g.fill();
-          line(g, [[0, -0.112 * s], [0, -0.095 * s]], colors.brass, { width: 2 });
+          g.beginPath(); g.roundRect(-0.0115 * s, -0.108 * s, 0.023 * s, 0.128 * s, 3); g.fill(); g.stroke();
+          g.beginPath(); g.roundRect(-0.008 * s, -0.131 * s, 0.016 * s, 0.006 * s, 2); g.fillStyle = colors.brass; g.fill();
+          line(g, [[0, -0.125 * s], [0, -0.108 * s]], colors.brass, { width: 2 });
           g.restore();
         }
         g.globalAlpha = 1;
@@ -84,7 +85,7 @@ export default function unroll(root) {
       if (e < 0.02) {
         note(...on(0.005, 1), 0, 18, tr('Mundstück', 'Mouthpiece'), 'center');
         note(...on(0.16, 1), 0, 10, tr('Mundrohr', 'Leadpipe'));
-        note(X(pts[at(VALVES[1])][0]), Y(vy + 0.032), 0, 12, tr('Ventile', 'Valves'));
+        note(X(pts[at(VALVES[1])][0]), Y(vy + 0.022), 0, 12, tr('Ventile', 'Valves'));
         note(...on(LEAD + Math.PI * R1 + 0.02, 1), 0, 14, tr('Stimmzug', 'Tuning slide'));
         note(...on(1.3, -1), 0, -18, tr('Schallbecher', 'Bell'));
       } else if (e > 0.98) {

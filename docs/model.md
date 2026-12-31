@@ -8,6 +8,7 @@
 | `lips.js` | playing frequency, threshold, wave shapes | one mass per lip, outward-striking, Bernoulli flow, air column as a sum of modes fitted to the impedance (Velut et al. 2017, lip contact after Adachi & Sato 1996) |
 | `steepening.js` | steepening of loud waves, shock formation | simple-wave theory with Hopf-Lax solution, widening tube via stretched length |
 | `echo.js` | the introductory echo and swing figures | exact sum of echoes with a constant 15 % loss per round trip; linear pendulum with short pushes |
+| `family.js` | natural notes of other brass instruments, trombone slide, cylinder to cone | ideal multiples of the nominal fundamental; effective length c/2f; truncated-cone equation |
 | `valves.js`, `music.js` | valve lengths, fingerings, note names | arithmetic of tube length |
 
 Air is dry, 30 °C on the page and 25 °C in the comparison with the measurement.
@@ -35,6 +36,7 @@ fit. The independent checks are listed below.
 - Valve lengths against the values given by HyperPhysics after Backus.
 - Echo sum against the closed response formula, and the air column driven by a sine
   against its impedance.
+- Cone equation against the full solver.
 - Every German text has an English partner.
 
 ## Known limits
@@ -50,6 +52,12 @@ fit. The independent checks are listed below.
   simplified pulse, not a measured mouthpiece signal.
 - **Valve chart:** assumes exactly harmonic natural notes and valves that are each
   in tune alone. Real instruments differ by up to about 30 cents.
+- **Other instruments:** only the trumpet is modelled in full. Horn, trombone, euphonium
+  and tuba use nominal lengths, ideal natural notes and published results (first
+  resonances and ghost notes: Mattéoli et al. 2022; brassiness: Myers et al. 2010).
+- **Pedal note:** Velut et al. (2014) found that the first resonance alone can carry it and
+  that the higher ones pull it to pitch. The older account, by cooperation of the higher
+  resonances only, is still common in textbooks.
 - **Geometry:** bends, valve passages and leaks are ignored, as are wall vibrations.
 - **Measured resonances** were read off a printed figure, about ±5 Hz.
 - **Sounds** are synthetic and only illustrate pitch and spectrum.

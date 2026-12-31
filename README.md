@@ -1,7 +1,8 @@
 # How a trumpet works
 
 An interactive page in German and English that explains the physics of the trumpet:
-from the lips through the air column to the sound in the room. The curves are
+from the lips through the air column to the sound in the room, and what carries over to
+trombone, horn, euphonium and tuba. The curves are
 computed in the browser from a physical model.
 
 ```sh

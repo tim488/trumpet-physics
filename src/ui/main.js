@@ -1,6 +1,10 @@
 import { register, start, motion } from './figure.js';
 import { setLang, initialLang } from './lang.js';
 import { stop } from './audio.js';
+import string from './figures/string.js';
+import family from './figures/family.js';
+import slide from './figures/slide.js';
+import cone from './figures/cone.js';
 import riddle from './figures/riddle.js';
 import mixer from './figures/mixer.js';
 import swing from './figures/swing.js';
@@ -21,7 +25,7 @@ import steepen from './figures/steepen.js';
 import energy from './figures/energy.js';
 import check from './figures/check.js';
 
-const all = { unroll, riddle, particles, mixer, pulse, standing, swing, echo, build, bell, mouthpiece, explore, lips, regime, valves, steepen, energy, onset, check };
+const all = { unroll, riddle, particles, mixer, pulse, string, standing, swing, echo, build, bell, mouthpiece, explore, lips, regime, valves, steepen, energy, onset, family, slide, cone, check };
 for (const [id, f] of Object.entries(all)) register(`fig-${id}`, f);
 
 setLang(initialLang() === 'en' ? 'en' : 'de');
