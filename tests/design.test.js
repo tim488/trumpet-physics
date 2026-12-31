@@ -33,6 +33,15 @@ test('twice the air lowers the note of the mouthpiece from about 700 to 575 Hz',
   assert.ok(tall[0] > 450 && tall.at(-1) < 810);
 });
 
+test('a backbore that stays narrow lowers the note of the mouthpiece, one that widens quickly raises it', () => {
+  const pop = (e) => {
+    const bore = mouthpieceOnly(), s = bore[3], r0 = s.r(s.x0), r1 = s.r(s.x1);
+    bore[3] = { ...s, kind: 'smooth', r: (x) => r0 + (r1 - r0) * ((x - s.x0) / (s.x1 - s.x0)) ** e };
+    return peaks(sweep(instrument(bore, O), 300, 1500, 4))[0].f;
+  };
+  assert.ok(pop(2) < pop(1) - 60 && pop(0.6) > pop(1) + 40);
+});
+
 test('valve positions: C5 differs most, E5 the other way round', () => {
   const inst = instrument(trumpetBore(), O), at = (n, k) => pressureShare(inst.field(cup[n - 1].f), VALVES_AT[k]);
   assert.ok(at(4, 'rotary') < 0.35 && at(4, 'piston') > 0.95);

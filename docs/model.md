@@ -52,6 +52,9 @@ fit. The independent checks are listed below.
   simplified pulse, not a measured mouthpiece signal.
 - **Mouthpiece shapes:** the funnel is a straight cone put into the model trumpet, not a
   measured horn mouthpiece in a horn. Differences in the flow of air are not modelled.
+- **Backbore:** the model uses a straight cone. Bent profiles r = r0 + (r1 - r0)·u^e move the note of the mouthpiece
+  from about 700 Hz to about 610 Hz (e = 2, narrow for long) or 750 Hz (e = 0.6, widens quickly). The 30 cents in the
+  text are from the Vienna study (IWK), not from this model.
 - **Valve position figure:** pressure in the model trumpet at 23 and 75 cm from the rim
   (positions: IWK Vienna). The limits of 40 % and 70 % for smooth and distinct slurs are ours.
 - **Bends:** only a long-wave estimate (`bendCents`), not part of the impedance model.
