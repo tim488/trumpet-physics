@@ -1,5 +1,5 @@
 // Valves: tube lengths, the fingering of every note, and the tuning error of combinations.
-import { canvas, controls, button, readout, colors } from '../figure.js';
+import { canvas, controls, button, valveKeys, readout, colors } from '../figure.js';
 import { prepare, text, line, axes, dot, pointer } from '../plot.js';
 import { tr, num, signed, lang } from '../lang.js';
 import { FINGERINGS, noteName, midiToHz } from '../../physics/music.js';
@@ -19,14 +19,14 @@ export default function valves(root, redraw) {
   const c = canvas(root, 340, 'Stimmungsabweichung aller Griffe', 'Tuning deviation of every fingering');
   let i = FINGERINGS.findIndex((e) => e.midi === 62), X;
   const bar = controls(root), say = readout(root);
-  const press = [1, 2, 3].map((v) => button(bar, `Ventil ${v}`, `Valve ${v}`, () => {
+  const press = valveKeys(bar, [1, 2, 3], (v) => {
     const cur = FINGERINGS[i], set = new Set(cur.valves);
     if (set.has(String(v))) set.delete(String(v)); else set.add(String(v));
     let key = [...set].sort().join(''); if (key === '3') key = '12'; // same three semitones; 1+2 is the usual fingering
     const same = FINGERINGS.findIndex((e) => e.n === cur.n && e.valves === key);
     const any = FINGERINGS.map((e, j) => [Math.abs(e.n - cur.n), j]).filter(([, j]) => FINGERINGS[j].valves === key).sort((a, b) => a[0] - b[0])[0];
     i = same >= 0 ? same : any[1]; redraw();
-  }, 'valve'));
+  });
   button(bar, 'Tiefer', 'Lower', () => { i = Math.max(0, i - 1); redraw(); });
   button(bar, 'Höher', 'Higher', () => { i = Math.min(FINGERINGS.length - 1, i + 1); redraw(); });
   button(bar, 'Erst Trompete, dann temperiert', 'Trumpet, then equal-tempered', () => {

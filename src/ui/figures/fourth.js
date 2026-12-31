@@ -1,5 +1,5 @@
 // What a fourth valve adds: a perfect fourth for the low gap, or a quarter tone.
-import { canvas, controls, choice, button, readout, colors } from '../figure.js';
+import { canvas, controls, choice, button, valveKeys, readout, colors } from '../figure.js';
 import { prepare, text, line, dot, pointer } from '../plot.js';
 import { tr, num } from '../lang.js';
 import { lowered } from '../../physics/family.js';
@@ -16,7 +16,7 @@ export default function fourth(root, redraw) {
   const down = (set) => lowered([...set].map((v) => step(String(v))));
   const bar = controls(root), say = readout(root);
   choice(bar, [['three', 'Drei Ventile', 'Three valves'], ['fourth', '4. Ventil: Quarte', '4th valve: fourth'], ['quarter', '4. Ventil: Viertelton', '4th valve: quarter tone']], kind, (v) => { kind = v; if (v === 'three') on.delete(4); else on.add(4); show(); }, 'Bauart', 'Design');
-  const keys = [1, 2, 3, 4].map((v) => button(bar, `Ventil ${v}`, `Valve ${v}`, () => { if (on.has(v)) on.delete(v); else on.add(v); play(); show(); }));
+  const keys = valveKeys(bar, [1, 2, 3, 4], (v) => { if (on.has(v)) on.delete(v); else on.add(v); play(); show(); });
   const play = () => { const f = F * 2 ** (-down(on) / 12); tone(f, plainTone(f)); };
   button(bar, 'Anhören', 'Listen', play, 'primary');
   const show = () => { keys.forEach((k, i) => { k.setAttribute('aria-pressed', String(on.has(i + 1))); k.hidden = i === 3 && kind === 'three'; }); redraw(); };

@@ -107,6 +107,25 @@ export function choice(parent, items, value, onChange, labelDe, labelEn) {
   return { set };
 }
 
+// An on/off switch for the view of a drawing.
+export function toggle(parent, de, en, onChange) {
+  let on = false;
+  const b = button(parent, de, en, () => { on = !on; b.setAttribute('aria-checked', String(on)); onChange(on); }, 'switch');
+  b.setAttribute('role', 'switch');
+  b.setAttribute('aria-checked', 'false');
+  b.prepend(el('i'));
+}
+
+// Round keys that are pressed and released one by one, like the valves themselves.
+export function valveKeys(parent, valves, onPress, cls = '') {
+  const g = el('div', `choice keys ${cls}`);
+  g.setAttribute('role', 'group');
+  g.append(el('span', 'name', both('Ventile drücken', 'Press valves')));
+  const keys = valves.map((v) => button(g, `<span class="sr">Ventil </span>${v}`, `<span class="sr">Valve </span>${v}`, () => onPress(v)));
+  parent.append(g);
+  return keys;
+}
+
 // Names for the colours of a drawing: [css variable, German, English].
 export function legend(root, de, en, items) {
   root.append(el('ul', 'legend', `<li>${both(de, en)}</li>` + items.map(([v, de, en]) => `<li><i style="background: color-mix(in srgb, var(--${v}) 65%, var(--surface))"></i>${both(de, en)}</li>`).join('')));

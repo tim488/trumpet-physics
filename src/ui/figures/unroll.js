@@ -1,6 +1,6 @@
 // The trumpet to scale, folded and unrolled. The tube keeps its true length and width;
 // only its curvature is taken away. The air inside is coloured by the part it is in.
-import { canvas, controls, button, legend, readout, colors } from '../figure.js';
+import { canvas, controls, toggle, valveKeys, legend, readout, colors } from '../figure.js';
 import { prepare, text, line, mix } from '../plot.js';
 import { tr, num } from '../lang.js';
 import { trumpetBore, DIM } from '../../physics/trumpet.js';
@@ -20,12 +20,11 @@ export default function unroll(root, redraw) {
     [PART.valves, 'Ventile', 'Valves'], [PART.bell, 'Schallstück', 'Bell section'], [PART.rest, 'Verbindungsrohr', 'Connecting tube'],
   ]);
   const bar = controls(root), say = readout(root);
-  button(bar, 'Abwickeln', 'Unroll', () => { goal = 1; }, 'primary');
-  button(bar, 'Zusammenfalten', 'Fold up', () => { goal = 0; });
-  const keys = [1, 2, 3].map((v) => button(bar, `Ventil ${v}`, `Valve ${v}`, () => {
+  const keys = valveKeys(bar, [1, 2, 3], (v) => {
     pressed = pressed.includes(v) ? pressed.filter((q) => q !== v) : [...pressed, v].sort();
     extra = pressed.reduce((s, q) => s + EXTRA[q], 0); bore = trumpetBore(extra); redraw();
-  }, 'valve'));
+  }, 'green');
+  toggle(bar, 'Rohr abwickeln', 'Unroll the tube', (on) => { goal = Number(on); });
 
   return {
     animated: true,

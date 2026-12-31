@@ -66,6 +66,17 @@ button.primary:hover { opacity: .88; }
 .choice { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .choice .name { width: 100%; }
 .choice button { min-width: 40px; padding: 8px 11px; }
+.switch { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; background: none; border: 0; }
+.switch i { position: relative; width: 42px; height: 24px; background: var(--rule); border-radius: 12px; transition: background .15s; }
+.switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; background: var(--surface); border-radius: 50%; transition: left .15s; }
+.switch[aria-checked="true"] i { background: var(--ink); }
+.switch[aria-checked="true"] i::after { left: 21px; }
+.keys { display: grid; grid-auto-flow: column; justify-content: start; gap: 6px 10px; }
+.keys .name { grid-column: 1 / span 3; width: auto; }
+.keys button { width: 44px; height: 44px; padding: 0; font-weight: 600; border: 2px solid var(--brass); border-radius: 50%; box-shadow: 0 3px 0 var(--brass); }
+.keys button[aria-pressed="true"] { border-color: var(--brass); box-shadow: none; transform: translateY(3px); }
+.green button[aria-pressed="true"] { background: color-mix(in srgb, var(--s3) 65%, var(--surface)); color: var(--ink); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .slider { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; flex: 1 1 230px; max-width: 360px; }
 .slider output { font-size: .92rem; font-variant-numeric: tabular-nums; }
 .slider input { grid-column: 1 / -1; width: 100%; height: 30px; margin: 0; accent-color: var(--ink); }
