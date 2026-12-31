@@ -34,3 +34,10 @@ for (const n of [2, 3, 4, 5, 6, 8]) {
     assert.ok(Math.max(...loud.h.subarray(-4000)) < 0.002, 'opening below 2 mm');
   });
 }
+
+test('between two resonances the note needs twice the blowing pressure and jumps to the next one', () => {
+  const Z = (f) => modalImpedance(modes, f), f4 = pk[3].f, f5 = pk[4].f;
+  const on = threshold(Z, 0.94 * f4), between = threshold(Z, 1.015 * f4);
+  assert.ok(between.pm > 2 * on.pm, `${between.pm} and ${on.pm} Pa`);
+  assert.ok(Math.abs(on.f / f4 - 1) < 0.06 && Math.abs(between.f / f5 - 1) < 0.06);
+});

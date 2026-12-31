@@ -45,10 +45,15 @@ export default function explore(root, redraw) {
       for (const k of [-1, 1]) line(g, field.map((q) => [tb.x + q.x * s, mid + (k * sc * Math.hypot(...q.p)) / max]), colors.ink2, { width: 1, alpha: 0.6 });
       line(g, field.map((q) => [tb.x + q.x * s, mid - sc * now(q.p)]), colors.s1, { width: 2.5 });
       const n = pk.findIndex((p) => Math.abs(p.f - f) < 1) + 1, m = hzToMidi(f);
-      const e = inst.energy(f).radiatedFraction * 100;
+      const share = (100 * Z * 1e6) / Math.max(...pk.map((p) => p.z));
+      const verdict = n === 1 ? tr('Trotzdem spielt man diesen Ton normalerweise nicht, weil er nicht in die Reihe der anderen passt.', 'Even so, this note is not normally played, because it does not fit into the series of the others.')
+        : n && share > 40 ? tr('Das hilft den Lippen kräftig, der Ton lässt sich leicht halten.', 'That is a strong help to the lips, and the note is easy to hold.')
+          : n ? tr('Das hilft den Lippen nur noch wenig, der Ton kostet mehr Kraft.', 'That is little help to the lips, and the note takes more effort.')
+            : share > 15 ? tr('Das hilft den Lippen noch, aber am leichtesten geht es auf der Spitze.', 'That still helps the lips, but it is easiest on the peak.')
+              : tr('Die Lippen bekommen kaum Hilfe, hier rastet kein Ton ein.', 'The lips get hardly any help, and no note locks in here.');
       say(tr(
-        `${n ? `<b>Resonanz ${n}</b>: ` : ''}<b>${num(f)} Hz</b> (klingend etwa ${noteName(m, lang)}). Impedanz <b>${num(Z, 1)} MPa·s/m³</b>. Von der zugeführten Schallenergie werden <b>${num(e, 1)} %</b> abgestrahlt, der Rest wärmt die Rohrwand.`,
-        `${n ? `<b>Resonance ${n}</b>: ` : ''}<b>${num(f)} Hz</b> (sounding about ${noteName(m, lang)}). Impedance <b>${num(Z, 1)} MPa·s/m³</b>. Of the acoustic energy fed in, <b>${num(e, 1)}%</b> is radiated; the rest warms the tube wall.`));
+        `${n ? `<b>Resonanz ${n}</b>: ` : ''}<b>${num(f)} Hz</b> (klingend etwa ${noteName(m, lang)}). Das Rohr antwortet mit <b>${num(share)} %</b> der größten Stärke. ${verdict}`,
+        `${n ? `<b>Resonance ${n}</b>: ` : ''}<b>${num(f)} Hz</b> (sounding about ${noteName(m, lang)}). The tube responds with <b>${num(share)}%</b> of its greatest strength. ${verdict}`));
     },
   };
 }
