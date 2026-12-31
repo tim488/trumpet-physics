@@ -2,7 +2,7 @@
 import { canvas, controls, choice, slider, readout, colors } from '../figure.js';
 import { prepare, text, line, axes, drawTube } from '../plot.js';
 import { tr, num } from '../lang.js';
-import { instrument, sweep, peaks } from '../../physics/acoustics.js';
+import { instrument } from '../../physics/acoustics.js';
 import { trumpetBore, hornFunction, bellReflection, BELLS, DIM } from '../../physics/trumpet.js';
 import { OPTIONS, trumpet } from '../model.js';
 
@@ -13,9 +13,8 @@ export default function bell(root, redraw) {
   const shape = (id) => (made[id] ??= (() => {
     const bore = trumpetBore(0, BELLS[id]), whole = id === 'trumpet' ? trumpet() : instrument(bore, OPTIONS);
     const fc = (x) => (a.c * Math.sqrt(hornFunction(bore, x))) / (2 * Math.PI);
-    const pk = peaks(sweep(whole, 160, 760, 2)).map((q) => q.f); // resonances 2 to 6
     return {
-      bore, whole, fc, series: pk.slice(0, 5).map((q) => (4 * q) / pk[2]),
+      bore, whole, fc,
       lossless: instrument([bore.at(-1)], { ...OPTIONS, losses: false }),
       top: Math.max(...Array.from({ length: 400 }, (_, i) => fc(DIM.length - i * 0.001))),
     };
@@ -58,10 +57,9 @@ export default function bell(root, redraw) {
         text(g, tr('Umkehrpunkt', 'turning point'), T.X(xt) - 7, 16, { align: 'right', color: colors.ink, halo: true });
       }
       const R = bellReflection(now.lossless, f, a) * 100;
-      const series = now.series.map((v) => num(v, 2)).join(' – ');
       say(tr(
-        `Bei ${num(f)} Hz wirft der Schallbecher <b>${num(R)} %</b> der ankommenden Schallleistung zurück. Der Rest, also <b>${num(100 - R)} %</b>, gelangt nach außen. ${f > now.top ? 'Die Welle kommt über den Berg hinweg. ' : ''}Resonanzen 2 bis 6, bezogen auf die vierte: <b>${series}</b>.`,
-        `At ${num(f)} Hz the bell sends back <b>${num(R)}%</b> of the arriving sound power; <b>${num(100 - R)}%</b> leaves the trumpet. ${f > now.top ? 'The wave passes over the hill. ' : ''}Resonances 2 to 6, relative to the fourth: <b>${series}</b>.`));
+        `Bei ${num(f)} Hz wirft der Schallbecher <b>${num(R)} %</b> der ankommenden Schallleistung zurück. Der Rest, also <b>${num(100 - R)} %</b>, gelangt nach außen. ${f > now.top ? 'Die Welle kommt über den Berg hinweg.' : ''}`,
+        `At ${num(f)} Hz the bell sends back <b>${num(R)}%</b> of the arriving sound power; <b>${num(100 - R)}%</b> leaves the trumpet. ${f > now.top ? 'The wave passes over the hill.' : ''}`));
     },
   };
 }
