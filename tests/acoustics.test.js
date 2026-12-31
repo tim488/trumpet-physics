@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { besselRatio, instrument, sweep, peaks, openEnd } from '../src/physics/acoustics.js';
 import { cylinder, cone, besselHorn } from '../src/physics/bore.js';
-import { trumpetBore, pipeOnly, hornFunction, BELLS } from '../src/physics/trumpet.js';
+import { trumpetBore, pipeOnly, hornFunction, bellReflection, BELLS } from '../src/physics/trumpet.js';
 import { air } from '../src/physics/air.js';
 
 const cents = (a, b) => 1200 * Math.log2(a / b);
@@ -101,4 +101,10 @@ test('only the trumpet bell brings resonances 2 to 6 close to whole numbers', ()
   assert.ok(worst.trumpet < 25 && worst.late > 50 && worst.early > 70);
   assert.ok(Math.abs(second.early - 85) < 5 && Math.abs(second.late + 60) < 5);
   assert.ok(top.late > 2200 && top.late < 2300 && Math.abs(top.early / top.trumpet - 0.5) < 0.02);
+});
+
+test('a small pocket-trumpet bell sends back about two thirds at 1200 Hz, the normal one a third', () => {
+  const share = (changes) => bellReflection(instrument([trumpetBore(0, changes).at(-1)], { T: 30, tol: 0.04, losses: false }), 1200, air(30));
+  assert.ok(Math.abs(share({}) - 1 / 3) < 0.03);
+  assert.ok(Math.abs(share({ rBell: 0.038 }) - 2 / 3) < 0.03);
 });

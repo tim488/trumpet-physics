@@ -64,6 +64,8 @@ fit. The independent checks are listed below.
   wrongly put the barrier near 10 kHz instead of 1.5 kHz.
 - **Bell shapes:** the early and late bells change only the flare exponent (1 and 0.35 instead of 0.5); length and
   rim stay the same. They are worked examples, not measured instruments.
+- **Pocket trumpet:** only the rim radius changes (38 mm instead of 61.3 mm), same flare exponent. The link to a
+  "nasal" sound is a conjecture; no study was found, and the page says "could be".
 - **First figure:** tube length, width and valve tubing are to scale; the layout is simplified.
   The leadpipe is shown up to the tuning slide (30 cm), of which 23 cm are tapered,
   and the bell section from the first valve on (63 cm), of which 54 cm widen.
