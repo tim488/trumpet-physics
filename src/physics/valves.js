@@ -2,6 +2,7 @@
 // too little, which is why low D and C sharp are sharp on every trumpet.
 import { trumpetBore } from './trumpet.js';
 import { instrument } from './acoustics.js';
+import { air } from './air.js';
 
 export const VALVE_SEMITONES = { 1: 2, 2: 1, 3: 3 };
 export const cents = (f, ref) => 1200 * Math.log2(f / ref);
@@ -34,4 +35,25 @@ export function valveLength(semitones, options, n = 4, open = null) {
     L += ((f - target) / f) * (1.45 + L);
   }
   return L;
+}
+
+// Temperature, tuning slide and valves. The trumpet is in tune at 20 °C with the
+// tuning slide pulled out by PULL_START; each valve alone is exact there.
+export const OPEN_LENGTH = 1.45; // effective length of the open tube, metres
+export const PULL_START = 0.01, PULL_MAX = 0.04;
+export const COMBOS = ['', '2', '1', '12', '23', '13', '123']; // 0 to 6 semitones down
+const part = (v) => OPEN_LENGTH * (2 ** (VALVE_SEMITONES[v] / 12) - 1);
+const speed = (T) => air(T).c / air(20).c;
+
+// How far the tuning slide must be out for the open notes to be right, within its travel.
+export const pullFor = (T) => Math.min(PULL_MAX, Math.max(0, PULL_START + (OPEN_LENGTH * (speed(T) - 1)) / 2));
+// How far each valve slide must be out to keep its share of the tube; it cannot go further in.
+export const valvePull = (v, pull) => (part(v) * Math.max(0, (2 * (pull - PULL_START)) / OPEN_LENGTH)) / 2;
+// Deviation of every combination from equal temperament, in cents.
+export function deviations(T, pull = PULL_START, moveValves = false) {
+  const open = OPEN_LENGTH + 2 * (pull - PULL_START);
+  return COMBOS.map((combo, k) => {
+    const added = [...combo].reduce((sum, v) => sum + part(v) + (moveValves ? 2 * valvePull(v, pull) : 0), 0);
+    return cents(speed(T) * OPEN_LENGTH * 2 ** (k / 12), open + added);
+  });
 }

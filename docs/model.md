@@ -9,7 +9,7 @@
 | `steepening.js` | steepening of loud waves, shock formation | simple-wave theory with Hopf-Lax solution, widening tube via stretched length |
 | `echo.js` | the introductory echo and swing figures | exact sum of echoes with a constant 15 % loss per round trip; linear pendulum with short pushes |
 | `family.js` | natural notes of other brass instruments, trombone slide, fourth valve, cylinder to cone | ideal multiples of the nominal fundamental; effective length c/2f; truncated-cone equation |
-| `valves.js`, `music.js` | valve lengths, fingerings, note names | arithmetic of tube length |
+| `valves.js`, `music.js` | valve lengths, fingerings, note names, temperature with tuning and valve slides | arithmetic of tube length |
 
 Air is dry, 30 °C on the page and 25 °C in the comparison with the measurement.
 
@@ -55,6 +55,9 @@ fit. The independent checks are listed below.
 - **Valve position figure:** pressure in the model trumpet at 23 and 75 cm from the rim
   (positions: IWK Vienna). The limits of 40 % and 70 % for smooth and distinct slurs are ours.
 - **Bends:** only a long-wave estimate (`bendCents`), not part of the impedance model.
+- **Temperature figure:** uniform air temperature, effective open length 1.45 m, every valve
+  exact on its own at 20 °C with the tuning slide out by 10 mm (an assumption). Breath
+  warming and the expansion of the brass are left out. A test compares it with the full bore.
 - **Valve chart:** assumes exactly harmonic natural notes and valves that are each
   in tune alone. Real instruments differ by up to about 30 cents.
 - **Other instruments:** only the trumpet is modelled in full. Horn, trombone, euphonium

@@ -5,6 +5,7 @@ import { instrument, sweep, peaks } from '../src/physics/acoustics.js';
 import { trumpetBore, volume, pressureShare, VALVES_AT } from '../src/physics/trumpet.js';
 import { bendCents } from '../src/physics/bore.js';
 import { air } from '../src/physics/air.js';
+import { deviations, pullFor, valvePull, valveLength, peakNear, PULL_START } from '../src/physics/valves.js';
 
 const O = { T: 30, tol: 0.04 };
 const run = (d, extra = 0) => peaks(sweep(instrument(trumpetBore(extra, d), O), 40, 1300, 2));
@@ -46,4 +47,23 @@ test('pitch at 0 and 35 degrees compared with 20, and expansion of the brass', (
   const off = (T) => 1200 * Math.log2(air(T).c / air(20).c);
   near(off(0), -61, 0.5); near(off(35), 43, 0.5);
   assert.ok(1200 * Math.log2(1 + 20 * 19e-6) < 1); // brass: about 19e-6 per degree
+});
+
+test('tuning slide and valves at 35 and 0 degrees', () => {
+  const cold = deviations(20), hot = deviations(35, pullFor(35)), all = deviations(35, pullFor(35), true);
+  deviations(35).forEach((d, k) => near(d - cold[k], 43, 0.5)); // air alone shifts everything alike
+  near(1000 * (pullFor(35) - PULL_START), 18.3, 0.2);
+  near(hot[0], 0, 0.01); near(hot[5] - cold[5], 10, 0.5); near(hot[6] - cold[6], 11.6, 0.1);
+  all.forEach((d, k) => near(d, cold[k], 0.01));
+  near(1000 * valvePull('1', pullFor(35)), 2.2, 0.1); near(1000 * valvePull('2', pullFor(35)), 1.1, 0.1); near(1000 * valvePull('3', pullFor(35)), 3.5, 0.1);
+  assert.equal(pullFor(0), 0); assert.ok(deviations(0, 0)[0] < -30);
+  assert.ok(deviations(10, pullFor(10))[5] < cold[5]);
+});
+
+test('the full bore agrees with the simple slide arithmetic', () => {
+  const extra = 2 * (pullFor(35) - PULL_START), v = [2, 3].reduce((s, k) => s + valveLength(k, { T: 20, tol: 0.04 }), 0);
+  const f = (T, more) => peakNear(instrument(trumpetBore(more), { T, tol: 0.04 }), 460 * 2 ** (-(more > 0.2 ? 5 : 0) / 12), 0.1);
+  const ct = (a, b) => 1200 * Math.log2(a / b);
+  near(ct(f(35, extra), f(20, 0)), 0, 3);
+  near(ct(f(35, extra + v), f(20, v)) - ct(f(35, extra), f(20, 0)), 10, 2);
 });

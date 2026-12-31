@@ -23,11 +23,12 @@ import explore from './figures/explore.js';
 import lips from './figures/lips.js';
 import regime from './figures/regime.js';
 import valves from './figures/valves.js';
+import temperature from './figures/temperature.js';
 import steepen from './figures/steepen.js';
 import energy from './figures/energy.js';
 import check from './figures/check.js';
 
-const all = { unroll, riddle, particles, mixer, pulse, string, standing, swing, echo, build, bell, mouthpiece, explore, lips, regime, valves, steepen, energy, onset, family, slide, cone, fourth, position, check };
+const all = { unroll, riddle, particles, mixer, pulse, string, standing, swing, echo, build, bell, mouthpiece, explore, lips, regime, valves, temperature, steepen, energy, onset, family, slide, cone, fourth, position, check };
 for (const [id, f] of Object.entries(all)) register(`fig-${id}`, f);
 
 setLang(initialLang() === 'en' ? 'en' : 'de');
