@@ -13,8 +13,11 @@ const PART = { mouthpiece: 's5', leadpipe: 's1', slide: 's4', valves: 's3', bell
 const SLIDE = [0.39, 0.65]; // the bow at the front with its two legs; the leadpipe reaches up to it
 
 export default function unroll(root, redraw) {
+  const view = controls(root); // above the drawing: changes only how it is shown
+  view.classList.add('view');
   const c = canvas(root, 350, 'Trompete im richtigen Maßstab mit dem Weg der Luft, gefaltet und abgewickelt', 'Trumpet to scale with the path of the air, folded and unrolled');
   let t = 0, goal = 0, pressed = [], extra = 0, bore = trumpetBore();
+  toggle(view, 'Rohr abwickeln', 'Unroll the tube', (on) => { goal = Number(on); });
   legend(root, 'Farbe der Luft:', 'Colour of the air:', [
     [PART.mouthpiece, 'Mundstück', 'Mouthpiece'], [PART.leadpipe, 'Mundrohr', 'Leadpipe'], [PART.slide, 'Stimmzug', 'Tuning slide'],
     [PART.valves, 'Ventile', 'Valves'], [PART.bell, 'Schallstück', 'Bell section'], [PART.rest, 'Verbindungsrohr', 'Connecting tube'],
@@ -24,7 +27,6 @@ export default function unroll(root, redraw) {
     pressed = pressed.includes(v) ? pressed.filter((q) => q !== v) : [...pressed, v].sort();
     extra = pressed.reduce((s, q) => s + EXTRA[q], 0); bore = trumpetBore(extra); redraw();
   }, 'green');
-  toggle(bar, 'Rohr abwickeln', 'Unroll the tube', (on) => { goal = Number(on); });
 
   return {
     animated: true,
