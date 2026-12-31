@@ -1,7 +1,7 @@
 // The trumpet to scale, folded and unrolled. The tube keeps its true length and width;
-// only its curvature is taken away. The air inside is coloured by the part it is passing.
+// only its curvature is taken away. The air inside is coloured by the part it is in.
 import { canvas, controls, button, legend, readout, colors } from '../figure.js';
-import { prepare, text, line } from '../plot.js';
+import { prepare, text, line, mix } from '../plot.js';
 import { tr, num } from '../lang.js';
 import { trumpetBore, DIM } from '../../physics/trumpet.js';
 import { radiusAt } from '../../physics/bore.js';
@@ -9,7 +9,7 @@ import { trumpetPath, EXTRA, BYPASS, LOWER } from '../trumpet-path.js';
 
 const ALL = trumpetPath([1, 2, 3]);
 // colour of the air in every part, in the order in which it meets them
-const PART = { mouthpiece: 's5', leadpipe: 's1', slide: 's4', valves: 's3', bell: 's2', rest: 'ink2' };
+const PART = { mouthpiece: 's5', leadpipe: 's1', slide: 's4', valves: 's3', bell: 's2', rest: 'grid' };
 const SLIDE = [0.39, 0.65]; // the bow at the front with its two legs
 
 export default function unroll(root, redraw) {
@@ -43,52 +43,45 @@ export default function unroll(root, redraw) {
       const X = (x) => w / 2 + (x - (x0 + x1) / 2) * s, Y = (y) => h / 2 + 4 + (y - (y0 + y1) / 2) * s;
       const at = (m) => { const i = pts.findIndex((p) => p[3] >= m - 1e-9); return i < 0 ? pts.length - 1 : i; };
       const edge = (i, side) => {
-        const [x, y, a] = pts[i], q = Math.max(r[i], 1.1 / s) * side;
+        const [x, y, a] = pts[i], q = Math.max(r[i], (e > 0.5 ? 2.3 : 1.1) / s) * side; // never thinner than the colour needs
         return [X(x - Math.sin(a) * q), Y(y + Math.cos(a) * q)];
       };
-      const wall = small ? 1.6 : 2.4;
+      const wall = small ? 1.6 : 2.4, tint = (part) => mix(colors[PART[part]], colors.surface, 0.65);
       // a piece of changing width
-      const body = (from, to) => {
+      const body = (from, to, part) => {
         const a = at(from), b = at(to), sides = [-1, 1].map((q) => pts.slice(a, b + 1).map((_, i) => edge(a + i, q)));
         g.beginPath(); [...sides[0], ...[...sides[1]].reverse()].forEach((p) => g.lineTo(...p)); g.closePath();
-        g.fillStyle = colors.surface; g.fill();
+        g.fillStyle = tint(part); g.fill();
         for (const q of sides) line(g, q, colors.brass, { width: wall });
       };
       // a piece of constant width, drawn as a thick line so that tight corners stay clean
-      const pipe = (list, alpha = 1) => {
-        const p = list.map(([x, y]) => [X(x), Y(y)]), wide = Math.max(2.2, 2 * DIM.rBore * s);
+      const pipe = (list, fill, alpha = 1) => {
+        const p = list.map(([x, y]) => [X(x), Y(y)]), wide = Math.max(4.6, 2 * DIM.rBore * s);
         g.save(); g.globalAlpha = alpha; g.lineCap = 'butt';
-        for (const [col, lw] of [[colors.brass, wide + wall], [colors.surface, Math.max(1, wide - wall)]]) {
+        for (const [col, lw] of [[colors.brass, wide + wall], [fill, Math.max(3, wide - wall)]]) {
           g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); p.forEach((q) => g.lineTo(...q)); g.stroke();
         }
         g.restore();
       };
 
-      // the air: arrowheads that move along the tube and fill most of its width
-      const xBell = DIM.xBell + extra, gap = (small ? 11 : 19) / s;
-      const partAt = (m) => {
-        if (m < DIM.xBackbore) return 'mouthpiece';
-        if (m < DIM.xLeadEnd) return 'leadpipe';
-        if (m >= xBell) return 'bell';
-        if (m >= SLIDE[0] && m < SLIDE[1]) return 'slide';
-        return [1, 2, 3].some((v) => m >= start[v] && m < start[v] + BYPASS[v] + (pressed.includes(v) ? EXTRA[v] : 0)) ? 'valves' : 'rest';
-      };
-      const air = (from, to) => {
-        const long = 0.62 * gap * s;
+      // arrowheads that move along the tube with the air
+      const xBell = DIM.xBell + extra, gap = (small ? 20 + 14 * e : 34) / s;
+      const arrows = (from, to) => {
+        const long = small ? 6 : 10;
         for (let m = (time * 0.07) % gap; m < to; m += gap) {
           if (m < from) continue;
-          const i = at(m), [x, y, a] = pts[i], q = Math.min(small ? 6 : 11, Math.max(small ? 1.9 : 2.2, 0.66 * r[i] * s));
+          const i = at(m), [x, y, a] = pts[i], q = Math.min(small ? 3.5 : 5, Math.max(small ? 1.7 : 2, 0.55 * r[i] * s));
           g.save(); g.translate(X(x), Y(y)); g.rotate(a);
           g.beginPath(); g.moveTo(long / 2, 0); g.lineTo(-long / 2, -q); g.lineTo(-0.22 * long, 0); g.lineTo(-long / 2, q); g.closePath();
-          g.fillStyle = colors[PART[partAt(m)]]; g.fill(); g.restore();
+          g.fillStyle = colors.ink; g.fill(); g.restore();
         }
       };
 
-      body(xBell, length);
-      air(xBell, length); // before the valves, which stand in front
+      body(xBell, length, 'bell');
+      arrows(xBell, length); // before the valves, which stand in front
       line(g, [edge(pts.length - 1, -1), edge(pts.length - 1, 1)], colors.brass, { width: 3 });
       if (near > 0) { // valve casings, and the tubing of the valves that are not pressed
-        for (const v of [1, 2, 3]) if (!pressed.includes(v)) pipe(ALL.pts.filter((p) => p[4] === v), 0.45 * near);
+        for (const v of [1, 2, 3]) if (!pressed.includes(v)) pipe(ALL.pts.filter((p) => p[4] === v), colors.surface, 0.45 * near);
         g.globalAlpha = near;
         for (const v of [1, 2, 3]) {
           const [x, y, a] = pts[at(start[v])], mid = BYPASS[v] / 2, down = pressed.includes(v) ? 0.012 : 0;
@@ -101,9 +94,13 @@ export default function unroll(root, redraw) {
         }
         g.globalAlpha = 1;
       }
-      pipe(pts.slice(at(DIM.xLeadEnd), at(xBell) + 1));
-      body(0, DIM.xLeadEnd);
-      air(0, xBell);
+      const piece = (from, to, part) => pipe(pts.slice(at(from), at(to) + 1), tint(part));
+      piece(DIM.xLeadEnd, xBell, 'rest');
+      piece(...SLIDE, 'slide');
+      for (const v of [3, 2, 1]) piece(start[v], start[v] + BYPASS[v] + (pressed.includes(v) ? EXTRA[v] : 0), 'valves');
+      body(DIM.xBackbore, DIM.xLeadEnd, 'leadpipe');
+      body(0, DIM.xBackbore, 'mouthpiece');
+      arrows(0, xBell);
 
       // labels on short leader lines; `more` is a second line of text
       const note = (x, y, dy, str, { align = 'center', more } = {}) => {
@@ -134,8 +131,8 @@ export default function unroll(root, redraw) {
       text(g, '10 cm', 18 + len, h - 14);
       const list = pressed.join(' + ');
       say(pressed.length
-        ? tr(`Ventil <b>${list}</b> gedrückt: Die Luft macht einen Umweg von <b>${num(100 * extra, 1)} cm</b> (grüne Luft). Das ganze Rohr ist jetzt <b>${num(length, 2)} m</b> lang.`,
-          `Valve <b>${list}</b> pressed: the air takes a detour of <b>${num(100 * extra, 1)} cm</b> (green air). The whole tube is now <b>${num(length, 2)} m</b> long.`)
+        ? tr(`Ventil <b>${list}</b> gedrückt: Die Luft macht einen Umweg von <b>${num(100 * extra, 1)} cm</b> (grün). Das ganze Rohr ist jetzt <b>${num(length, 2)} m</b> lang.`,
+          `Valve <b>${list}</b> pressed: the air takes a detour of <b>${num(100 * extra, 1)} cm</b> (green). The whole tube is now <b>${num(length, 2)} m</b> long.`)
         : tr('Kein Ventil gedrückt: Die Luft läuft durch Mundstück, Mundrohr und Stimmzug, dann gerade durch die Ventile 3, 2 und 1 und weiter ins Schallstück.',
           'No valve pressed: the air runs through mouthpiece, leadpipe and tuning slide, then straight through valves 3, 2 and 1 and on into the bell section.'));
     },

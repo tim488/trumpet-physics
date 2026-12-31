@@ -72,6 +72,12 @@ export function axes(g, box, { x, y, xt = [], yt = [], xf = String, yf = String,
   return { X, Y, inv };
 }
 
+// `share` of colour a over colour b, both #rrggbb
+export function mix(a, b, share) {
+  const P = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), q = P(b);
+  return `rgb(${P(a).map((c, i) => Math.round(q[i] + (c - q[i]) * share)).join(',')})`;
+}
+
 // pressure -1…1 to a colour: blue (low) – neutral – red (high)
 export function pressureColor(v) {
   const t = Math.max(-1, Math.min(1, v)), to = t > 0 ? colors.pos : colors.neg, a = Math.abs(t);

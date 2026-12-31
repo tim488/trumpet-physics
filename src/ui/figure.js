@@ -109,7 +109,7 @@ export function choice(parent, items, value, onChange, labelDe, labelEn) {
 
 // Names for the colours of a drawing: [css variable, German, English].
 export function legend(root, de, en, items) {
-  root.append(el('ul', 'legend', `<li>${both(de, en)}</li>` + items.map(([v, de, en]) => `<li><i style="background: var(--${v})"></i>${both(de, en)}</li>`).join('')));
+  root.append(el('ul', 'legend', `<li>${both(de, en)}</li>` + items.map(([v, de, en]) => `<li><i style="background: color-mix(in srgb, var(--${v}) 65%, var(--surface))"></i>${both(de, en)}</li>`).join('')));
 }
 
 export function readout(root) {
