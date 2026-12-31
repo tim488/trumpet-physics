@@ -24,7 +24,7 @@ export default function bell(root, redraw) {
   const compute = () => { field = now.whole.field(f).filter((q) => q.x >= from - 0.01); };
   compute();
   const bar = controls(root), say = readout(root);
-  choice(bar, [['late', 'öffnet spät', 'opens late'], ['trumpet', 'Trompete', 'trumpet'], ['early', 'öffnet früh', 'opens early']], 'trumpet', (id) => { now = shape(id); compute(); redraw(); }, 'Form des Schallbechers', 'Shape of the bell');
+  choice(bar, [['early', 'öffnet früh', 'opens early'], ['trumpet', 'Trompete', 'trumpet'], ['late', 'öffnet spät', 'opens late']], 'trumpet', (id) => { now = shape(id); compute(); redraw(); }, 'Form des Schallbechers', 'Shape of the bell');
   slider(bar, { de: 'Frequenz', en: 'Frequency', min: 120, max: 2400, value: f, log: true, format: (v) => `${num(v)} Hz` }, (v) => { f = v; compute(); redraw(); });
   return {
     animated: true,

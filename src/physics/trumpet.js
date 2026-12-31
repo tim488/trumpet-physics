@@ -39,7 +39,7 @@ export const pipeAndBell = () => [
 ];
 
 // Three bells of equal length and equal rim that differ only in where they open.
-export const BELLS = { late: { flare: 0.35 }, trumpet: {}, early: { flare: 1 } };
+export const BELLS = { early: { flare: 1 }, trumpet: {}, late: { flare: 0.35 } };
 
 // Bessel-horn "barrier": below the cutoff a wave of frequency f stops being a
 // wave where r''/r exceeds k². Position measured along the wall (Hélie).
