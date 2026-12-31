@@ -50,6 +50,11 @@ fit. The independent checks are listed below.
   exaggerated, so the figure shows no units.
 - **Steepening:** no wall losses, so it is slightly too strong. The input is a
   simplified pulse, not a measured mouthpiece signal.
+- **Mouthpiece shapes:** the funnel is a straight cone put into the model trumpet, not a
+  measured horn mouthpiece in a horn. Differences in the flow of air are not modelled.
+- **Valve position figure:** pressure in the model trumpet at 23 and 75 cm from the rim
+  (positions: IWK Vienna). The limits of 40 % and 70 % for smooth and distinct slurs are ours.
+- **Bends:** only a long-wave estimate (`bendCents`), not part of the impedance model.
 - **Valve chart:** assumes exactly harmonic natural notes and valves that are each
   in tune alone. Real instruments differ by up to about 30 cents.
 - **Other instruments:** only the trumpet is modelled in full. Horn, trombone, euphonium

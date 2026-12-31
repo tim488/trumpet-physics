@@ -14,11 +14,15 @@ export const DIM = {
 };
 
 // `extra` metres of cylindrical tube are inserted in the middle (the valves).
+// `funnel: true` replaces the round cup by a straight cone of the same depth.
 export function trumpetBore(extra = 0, changes = {}) {
   const d = { ...DIM, ...changes }, c = d.cupDepth;
+  const half = (d.rCup + d.rThroat) / 2;
+  const cup = d.funnel
+    ? [cone(0, c / 2, d.rCup, half), cone(c / 2, c, half, d.rThroat)]
+    : [cylinder(0, 0.15 * c, d.rCup), smooth(0.15 * c, c, d.rCup, d.rThroat)];
   return [
-    cylinder(0, 0.15 * c, d.rCup),
-    smooth(0.15 * c, c, d.rCup, d.rThroat),
+    ...cup,
     cylinder(c, c + 0.004, d.rThroat),
     cone(c + 0.004, d.xBackbore, d.rThroat, d.rLeadIn),
     cone(d.xBackbore, d.xLeadEnd, d.rLeadIn, d.rBore),
@@ -60,4 +64,14 @@ export function volume(bore, x0 = 0, x1 = Infinity) {
 export function bellReflection(bell, f, a) {
   const [x, y] = bell.inputImpedance(f), Zc = (a.rho * a.c) / (Math.PI * bell.rIn ** 2);
   return ((x - Zc) ** 2 + y * y) / ((x + Zc) ** 2 + y * y);
+}
+
+// Distance of the valves from the mouthpiece rim in metres (IWK Vienna; pistons: at least 75 cm).
+export const VALVES_AT = { rotary: 0.23, piston: 0.75 };
+
+// Pressure swing at x compared with the largest one in the tube behind the mouthpiece.
+export function pressureShare(field, x) {
+  const size = (q) => Math.hypot(...q.p), i = field.findIndex((q) => q.x >= x), a = field[i - 1], b = field[i];
+  const here = size(a) + ((size(b) - size(a)) * (x - a.x)) / (b.x - a.x);
+  return Math.min(1, here / Math.max(...field.filter((q) => q.x > 0.1 && q.x < 0.9).map(size)));
 }

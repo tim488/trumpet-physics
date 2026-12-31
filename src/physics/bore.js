@@ -56,3 +56,11 @@ export function slices(bore, tol = 0.02, maxLen = 0.01) {
   }
   return out;
 }
+
+// Rough size of the effect of a bend (tube radius r, bend radius R of the axis): how many
+// cents the wave runs faster inside it. Long waves only, from the smaller inertia of the
+// air in a torus. The whole instrument shifts by less, as the bend is only part of it.
+export const bendCents = (r, R) => {
+  const b = r / R;
+  return 600 * Math.log2((1 - Math.sqrt(1 - b * b)) / (b * b / 2));
+};
