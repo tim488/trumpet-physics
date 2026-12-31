@@ -1,7 +1,7 @@
 // The natural notes as piano strings: each one fits a whole number of times into the longest.
 import { canvas, controls, choice, readout, colors } from '../figure.js';
 import { prepare, text, line, pointer } from '../plot.js';
-import { tr, num, lang } from '../lang.js';
+import { tr, lang } from '../lang.js';
 import { noteName } from '../../physics/music.js';
 import { fundamental } from '../model.js';
 import { tone } from '../audio.js';
@@ -40,12 +40,12 @@ export default function lengths(root, redraw) {
         line(g, Array.from({ length: N + 1 }, (_, j) => [x0 + (j / N) * L, y - A * Math.sin((Math.PI * j) / N)]), on ? colors.s2 : colors.s1, { width: 3 });
         for (const x of [x0, x0 + L]) line(g, [[x, y - 9], [x, y + 9]], colors.brass, { width: 4 });
       });
-      const name = noteName(NOTES[n - 1], lang), f = num(n * f0);
+      const name = noteName(NOTES[n - 1], lang);
       say(n === 1
-        ? tr(`Notiert <b>${name}</b>: Die längste Saite schwingt <b>${f}</b>-mal pro Sekunde. Das Klavier hat diesen Ton, bei der Trompete rastet er normalerweise nicht ein.`,
-          `Written <b>${name}</b>: the longest string vibrates <b>${f}</b> times per second. The piano has this note; on the trumpet it normally does not lock in.`)
-        : tr(`Notiert <b>${name}</b>: Die Saite ist <b>${PART[n - 1][0]}</b> so lang wie die längste und passt genau ${n}-mal hinein. Sie schwingt ${n}-mal so schnell, also <b>${f}</b>-mal pro Sekunde.${n === 7 ? ' Die Klaviertaste klingt etwas höher.' : ''}`,
-          `Written <b>${name}</b>: the string is <b>${PART[n - 1][1]}</b> as long as the longest and fits into it exactly ${n} times. It vibrates ${n} times as fast, <b>${f}</b> times per second.${n === 7 ? ' The piano key sounds slightly higher.' : ''}`));
+        ? tr(`Notiert <b>${name}</b>: Das ist die längste Saite. Das Klavier hat diesen Ton, bei der Trompete rastet er normalerweise nicht ein.`,
+          `Written <b>${name}</b>: this is the longest string. The piano has this note; on the trumpet it normally does not lock in.`)
+        : tr(`Notiert <b>${name}</b>: Die Saite ist <b>${PART[n - 1][0]}</b> so lang wie die längste und passt genau ${n}-mal hinein. Sie schwingt <b>${n}-mal</b> so schnell.${n === 7 ? ' Die Klaviertaste klingt etwas höher.' : ''}`,
+          `Written <b>${name}</b>: the string is <b>${PART[n - 1][1]}</b> as long as the longest and fits into it exactly ${n} times. It vibrates <b>${n} times</b> as fast.${n === 7 ? ' The piano key sounds slightly higher.' : ''}`));
     },
   };
 }
