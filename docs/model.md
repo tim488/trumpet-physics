@@ -68,6 +68,9 @@ fit. The independent checks are listed below.
   an assumed shape, not a measured one. Rims of 76 to 94 mm with exponents 0.8 to 1 behave alike: second resonance
   43 to 79 cents sharp, 17 to 34 % reflected at 1500 Hz (normal bell: 7 %). The link to a "nasal" sound is a
   conjecture; no study was found, and the page says "could".
+- **Piccolo trumpet:** the late bell only resembles one. Checked with a bell half as long and a 101 mm rim (Yamaha
+  YTR-9835; how it widens is assumed, exponents 0.4 to 0.6): barrier at 1650 to 2430 Hz, 56 to 75 % reflected at
+  1200 Hz, against 2280 Hz and 57 % for the late bell and 1530 Hz and 33 % for the trumpet.
 - **First figure:** tube length, width and valve tubing are to scale; the layout is simplified.
   The leadpipe is shown up to the tuning slide (30 cm), of which 23 cm are tapered,
   and the bell section from the first valve on (63 cm), of which 54 cm widen.
