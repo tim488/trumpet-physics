@@ -95,4 +95,5 @@ th:first-child, td:first-child { text-align: left; }
   .diagram .wide { position: absolute; width: 0; height: 0; }
   .diagram .tall { display: block; max-width: 340px; margin: 0 auto; }
   .bar { padding: 8px 16px; }
+  th, td { padding: 7px 4px; font-size: .92rem; }
 }
