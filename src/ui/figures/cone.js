@@ -27,8 +27,8 @@ export default function coneFigure(root, redraw) {
       text(g, tr('Zum Vergleich: eine Saite', 'For comparison: a string'), x0, y2 - 20, { color: colors.ink, halo: true });
       text(g, tr('1 = Schallgeschwindigkeit geteilt durch die doppelte Länge', '1 = speed of sound divided by twice the length'), x0, 290);
       say(tr(
-        `Die ersten vier Resonanzen liegen bei <b>${f.slice(0, 4).map((v) => num(v, 2)).join(' – ')}</b>. ${ratio === 1 ? 'Das ist die Reihe 1, 3, 5, 7.' : ratio < 0.05 ? 'Das ist fast genau die Reihe 1, 2, 3, 4.' : 'Die tiefste ist am weitesten gewandert.'}`,
-        `The first four resonances lie at <b>${f.slice(0, 4).map((v) => num(v, 2)).join(' – ')}</b>. ${ratio === 1 ? 'That is the series 1, 3, 5, 7.' : ratio < 0.05 ? 'That is almost exactly the series 1, 2, 3, 4.' : 'The lowest one has moved the furthest.'}`));
+        `Die ersten vier Resonanzen liegen bei <b>${f.slice(0, 4).map((v) => num(v, 2)).join(' – ')}</b>. ${ratio === 1 ? 'Sie verhalten sich wie 1 : 3 : 5 : 7.' : ratio < 0.05 ? 'Sie verhalten sich fast genau wie 1 : 2 : 3 : 4.' : 'Die tiefste ist am weitesten gewandert.'}`,
+        `The first four resonances lie at <b>${f.slice(0, 4).map((v) => num(v, 2)).join(' – ')}</b>. ${ratio === 1 ? 'Their ratio is 1 : 3 : 5 : 7.' : ratio < 0.05 ? 'Their ratio is almost exactly 1 : 2 : 3 : 4.' : 'The lowest one has moved the furthest.'}`));
     },
   };
 }

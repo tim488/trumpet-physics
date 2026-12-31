@@ -48,7 +48,7 @@ export default function echo(root, redraw) {
       text(g, tr('Striche: ein Hin- und Rückweg, 8 ms', 'marks: one trip there and back, 8 ms'), x0, y0 + 70);
       text(g, `${num(SHOW * 1000)} ms`, x0 + W, y0 + 70, { align: 'right' });
       // response curve
-      A = axes(g, { x: x0, y: 300, w: W, h: 110 }, { x: [40, 480], y: [0, 14], yt: [0, 5, 10], xt: [100, 200, 300, 400], xl: tr('Stöße pro Sekunde (Hz)', 'Puffs per second (Hz)'), yl: w < 560 ? tr('Antwort des Rohrs', 'Answer of the tube') : tr('Antwort des Rohrs: Druck im Vergleich zu einem Rohr ohne Echo', 'Answer of the tube: pressure compared with a tube without echo') });
+      A = axes(g, { x: x0, y: 300, w: W, h: 110 }, { x: [40, 480], y: [0, 14], yt: [0, 5, 10], xt: [100, 200, 300, 400], xl: tr('Stöße pro Sekunde (Hz)', 'Puffs per second (Hz)'), yl: w < 560 ? tr('Antwort des Rohrs', 'Response of the tube') : tr('Antwort des Rohrs: Druck im Vergleich zu einem Rohr ohne Echo', 'Answer of the tube: pressure compared with a tube without echo') });
       line(g, Array.from({ length: W + 1 }, (_, i) => { const q = 40 + (i / W) * 440; return [A.X(q), A.Y(response(q, delay))]; }), colors.s1);
       line(g, [[A.X(f), A.Y(0)], [A.X(f), A.Y(z)]], colors.s2, { width: 1.5, dash: [4, 4] });
       dot(g, A.X(f), A.Y(z), colors.s2, 6);
