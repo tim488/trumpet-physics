@@ -86,8 +86,9 @@ fit. The independent checks are listed below.
   screens thin tubes are drawn slightly too wide so that their colour stays visible.
 - **Temperature figure:** uniform air temperature, effective open length 1.45 m, every valve
   exact on its own at 20 °C with the tuning slide out by 10 mm (an assumption). Breath
-  warming and the expansion of the brass are left out. A single fingering is corrected with
-  the third slide, or the first for 1 + 2; travel is limited to 45 mm (also an assumption).
+  warming and the expansion of the brass are left out. The first and third slides can be set
+  freely or matched to one fingering (third slide, or the first for 1 + 2); travel is limited to
+  45 mm (also an assumption). The second slide stays in, which leaves about 2 cents at 35 °C.
   A test compares the slide arithmetic with the full bore.
 - **Valve chart:** assumes exactly harmonic natural notes and valves that are each
   in tune alone. Real instruments differ by up to about 30 cents.

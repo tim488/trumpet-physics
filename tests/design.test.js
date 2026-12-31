@@ -5,7 +5,7 @@ import { instrument, sweep, peaks } from '../src/physics/acoustics.js';
 import { trumpetBore, mouthpieceOnly, volume, pressureShare, VALVES_AT } from '../src/physics/trumpet.js';
 import { bendCents } from '../src/physics/bore.js';
 import { air } from '../src/physics/air.js';
-import { deviations, pullFor, valvePull, correction, COMBOS, valveLength, peakNear, PULL_START } from '../src/physics/valves.js';
+import { deviations, pullFor, slideFor, COMBOS, valveLength, peakNear, PULL_START } from '../src/physics/valves.js';
 
 const O = { T: 30, tol: 0.04 };
 const run = (d, extra = 0) => peaks(sweep(instrument(trumpetBore(extra, d), O), 40, 1300, 2));
@@ -66,12 +66,13 @@ test('pitch at 0 and 35 degrees compared with 20, and expansion of the brass', (
 });
 
 test('tuning slide and valves at 35 and 0 degrees', () => {
-  const cold = deviations(20), hot = deviations(35, pullFor(35)), all = deviations(35, pullFor(35), true);
+  const cold = deviations(20), hot = deviations(35, pullFor(35)), all = deviations(35, pullFor(35), { 1: 0.0022, 3: 0.0035 });
   deviations(35).forEach((d, k) => near(d - cold[k], 43, 0.5)); // air alone shifts everything alike
   near(1000 * (pullFor(35) - PULL_START), 18.3, 0.2);
   near(hot[0], 0, 0.01); near(hot[5] - cold[5], 10, 0.5); near(hot[6] - cold[6], 11.6, 0.1);
-  all.forEach((d, k) => near(d, cold[k], 0.01));
-  near(1000 * valvePull('1', pullFor(35)), 2.2, 0.1); near(1000 * valvePull('2', pullFor(35)), 1.1, 0.1); near(1000 * valvePull('3', pullFor(35)), 3.5, 0.1);
+  all.forEach((d, k) => near(d, cold[k], COMBOS[k].includes('2') ? 2.5 : 0.2)); // the second slide stays in
+  const one = deviations(20, PULL_START, { 1: 0.01 }); // one slide moves only the fingerings that use its valve
+  COMBOS.forEach((k, i) => (k.includes('1') ? assert.ok(one[i] < cold[i] - 10) : near(one[i], cold[i], 1e-9)));
   assert.equal(pullFor(0), 0); assert.ok(deviations(0, 0)[0] < -30);
   assert.ok(deviations(10, pullFor(10))[5] < cold[5]);
 });
@@ -85,9 +86,9 @@ test('the full bore agrees with the simple slide arithmetic', () => {
 });
 
 test('how far a valve slide must come out to correct one fingering', () => {
-  const cm = (combo, T) => 100 * correction(combo, T, pullFor(T));
+  const cm = (combo, T) => 100 * slideFor(combo, T, pullFor(T));
   [['12', 0.53, 0.87], ['23', 0.82, 1.29], ['13', 1.68, 2.29], ['123', 3.12, 3.88]].forEach(([k, a, b]) => { near(cm(k, 20), a, 0.01); near(cm(k, 35), b, 0.01); });
-  for (const too of [false, true]) near(deviations(35, pullFor(35), too, { 3: correction('13', 35, pullFor(35), too) })[COMBOS.indexOf('13')], 0, 0.01);
-  assert.ok(deviations(20, PULL_START, false, { 3: correction('13', 20) })[COMBOS.indexOf('23')] < -5);
-  assert.equal(correction('12', 0, 0), 0); // already flat: pulling cannot help
+  for (const first of [0, 0.004]) near(deviations(35, pullFor(35), { 1: first, 3: slideFor('13', 35, pullFor(35), { 1: first }) })[COMBOS.indexOf('13')], 0, 0.01);
+  assert.ok(deviations(20, PULL_START, { 3: slideFor('13', 20) })[COMBOS.indexOf('23')] < -5);
+  assert.equal(slideFor('12', 0, 0), 0); // already flat: pulling cannot help
 });

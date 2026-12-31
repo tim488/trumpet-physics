@@ -47,23 +47,14 @@ const speed = (T) => air(T).c / air(20).c;
 
 // How far the tuning slide must be out for the open notes to be right, within its travel.
 export const pullFor = (T) => Math.min(PULL_MAX, Math.max(0, PULL_START + (OPEN_LENGTH * (speed(T) - 1)) / 2));
-// How far each valve slide must be out to keep its share of the tube; it cannot go further in.
-export const valvePull = (v, pull) => (part(v) * Math.max(0, (2 * (pull - PULL_START)) / OPEN_LENGTH)) / 2;
 // The slide used to correct a combination: the third if that valve is down, else the first.
 export const slideOf = (combo) => (combo.includes('3') ? '3' : '1');
-// How much further that slide must come out to bring the combination to zero (it can only lower a note).
-export function correction(combo, T, pull = PULL_START, moveValves = false) {
-  const d = deviations(T, pull, moveValves)[COMBOS.indexOf(combo)];
-  const wanted = speed(T) * OPEN_LENGTH * 2 ** (COMBOS.indexOf(combo) / 12); // length that would be in tune
-  const v = slideOf(combo), room = VALVE_PULL_MAX - (moveValves ? valvePull(v, pull) : 0);
-  return Math.min(room, Math.max(0, (wanted * (1 - 2 ** (-d / 1200))) / 2));
+// How far that slide must be out for the combination to be right (it can only lower a note).
+// `out`: how far the valve slides are out already, for example { 1: 0.002 }.
+export function slideFor(combo, T, pull = PULL_START, out = {}) {
+  const v = slideOf(combo), wanted = speed(T) * OPEN_LENGTH * 2 ** (COMBOS.indexOf(combo) / 12);
+  return Math.min(VALVE_PULL_MAX, Math.max(0, (wanted - lengthOf(combo, pull, { ...out, [v]: 0 })) / 2));
 }
+const lengthOf = (combo, pull, out) => OPEN_LENGTH + 2 * (pull - PULL_START) + [...combo].reduce((sum, v) => sum + part(v) + 2 * (out[v] ?? 0), 0);
 // Deviation of every combination from equal temperament, in cents.
-// `extra`: additional pull of single valve slides, for example { 3: 0.017 }.
-export function deviations(T, pull = PULL_START, moveValves = false, extra = {}) {
-  const open = OPEN_LENGTH + 2 * (pull - PULL_START);
-  return COMBOS.map((combo, k) => {
-    const added = [...combo].reduce((sum, v) => sum + part(v) + (moveValves ? 2 * valvePull(v, pull) : 0) + 2 * (extra[v] ?? 0), 0);
-    return cents(speed(T) * OPEN_LENGTH * 2 ** (k / 12), open + added);
-  });
-}
+export const deviations = (T, pull = PULL_START, out = {}) => COMBOS.map((combo, k) => cents(speed(T) * OPEN_LENGTH * 2 ** (k / 12), lengthOf(combo, pull, out)));
