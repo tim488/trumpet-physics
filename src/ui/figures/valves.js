@@ -3,7 +3,7 @@ import { canvas, controls, button, readout, colors } from '../figure.js';
 import { prepare, text, line, axes, dot, pointer } from '../plot.js';
 import { tr, num, signed, lang } from '../lang.js';
 import { FINGERINGS, noteName, midiToHz } from '../../physics/music.js';
-import { VALVE_SEMITONES } from '../../physics/valves.js';
+import { VALVE_SEMITONES, slideOf } from '../../physics/valves.js';
 import { DIM } from '../../physics/trumpet.js';
 import { plainTone } from '../model.js';
 import { tone } from '../audio.js';
@@ -60,8 +60,8 @@ export default function valves(root, redraw) {
       text(g, tr('notierter Ton', 'written note'), box.x + box.w, box.y + box.h + 44, { align: 'right' });
       const d = totalError(e), missing = (2 ** (e.semitones / 12) - 1 - added(e.valves)) * L * 100;
       say(tr(
-        `Notiert <b>${noteName(e.midi, 'de')}</b> (klingend ${noteName(e.midi - 2, 'de')}): Naturton ${e.n}, Griff <b>${e.valves ? [...e.valves].join(' + ') : 'leer'}</b>. Naturton ${signed(partialError(e.n))} Cent, Ventile ${signed(comboError(e))} Cent, zusammen <b>${signed(d)} Cent</b>.${missing > 0.05 ? ` Es fehlen <b>${num(missing, 1)} cm</b> Rohr.` : ''}`,
-        `Written <b>${noteName(e.midi, 'en')}</b> (sounding ${noteName(e.midi - 2, 'en')}): natural note ${e.n}, fingering <b>${e.valves ? [...e.valves].join(' + ') : 'open'}</b>. Natural note ${signed(partialError(e.n))} cents, valves ${signed(comboError(e))} cents, together <b>${signed(d)} cents</b>.${missing > 0.05 ? ` <b>${num(missing, 1)} cm</b> of tube are missing.` : ''}`));
+        `Notiert <b>${noteName(e.midi, 'de')}</b> (klingend ${noteName(e.midi - 2, 'de')}): Naturton ${e.n}, Griff <b>${e.valves ? [...e.valves].join(' + ') : 'leer'}</b>. Naturton ${signed(partialError(e.n))} Cent, Ventile ${signed(comboError(e))} Cent, zusammen <b>${signed(d)} Cent</b>.${missing > 0.05 ? ` Es fehlen <b>${num(missing, 1)} cm</b> Rohr. Um das auszugleichen, müsste der ${slideOf(e.valves)}. Zug <b>${num(missing / 2, 1)} cm</b> heraus.` : ''}`,
+        `Written <b>${noteName(e.midi, 'en')}</b> (sounding ${noteName(e.midi - 2, 'en')}): natural note ${e.n}, fingering <b>${e.valves ? [...e.valves].join(' + ') : 'open'}</b>. Natural note ${signed(partialError(e.n))} cents, valves ${signed(comboError(e))} cents, together <b>${signed(d)} cents</b>.${missing > 0.05 ? ` <b>${num(missing, 1)} cm</b> of tube are missing. To make up for this, the ${slideOf(e.valves) === '3' ? 'third' : 'first'} slide would have to come out by <b>${num(missing / 2, 1)} cm</b>.` : ''}`));
     },
   };
 }

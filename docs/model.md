@@ -57,7 +57,9 @@ fit. The independent checks are listed below.
 - **Bends:** only a long-wave estimate (`bendCents`), not part of the impedance model.
 - **Temperature figure:** uniform air temperature, effective open length 1.45 m, every valve
   exact on its own at 20 °C with the tuning slide out by 10 mm (an assumption). Breath
-  warming and the expansion of the brass are left out. A test compares it with the full bore.
+  warming and the expansion of the brass are left out. A single fingering is corrected with
+  the third slide, or the first for 1 + 2; travel is limited to 45 mm (also an assumption).
+  A test compares the slide arithmetic with the full bore.
 - **Valve chart:** assumes exactly harmonic natural notes and valves that are each
   in tune alone. Real instruments differ by up to about 30 cents.
 - **Other instruments:** only the trumpet is modelled in full. Horn, trombone, euphonium

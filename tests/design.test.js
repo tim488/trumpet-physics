@@ -5,7 +5,7 @@ import { instrument, sweep, peaks } from '../src/physics/acoustics.js';
 import { trumpetBore, volume, pressureShare, VALVES_AT } from '../src/physics/trumpet.js';
 import { bendCents } from '../src/physics/bore.js';
 import { air } from '../src/physics/air.js';
-import { deviations, pullFor, valvePull, valveLength, peakNear, PULL_START } from '../src/physics/valves.js';
+import { deviations, pullFor, valvePull, correction, COMBOS, valveLength, peakNear, PULL_START } from '../src/physics/valves.js';
 
 const O = { T: 30, tol: 0.04 };
 const run = (d, extra = 0) => peaks(sweep(instrument(trumpetBore(extra, d), O), 40, 1300, 2));
@@ -66,4 +66,12 @@ test('the full bore agrees with the simple slide arithmetic', () => {
   const ct = (a, b) => 1200 * Math.log2(a / b);
   near(ct(f(35, extra), f(20, 0)), 0, 3);
   near(ct(f(35, extra + v), f(20, v)) - ct(f(35, extra), f(20, 0)), 10, 2);
+});
+
+test('how far a valve slide must come out to correct one fingering', () => {
+  const cm = (combo, T) => 100 * correction(combo, T, pullFor(T));
+  [['12', 0.53, 0.87], ['23', 0.82, 1.29], ['13', 1.68, 2.29], ['123', 3.12, 3.88]].forEach(([k, a, b]) => { near(cm(k, 20), a, 0.01); near(cm(k, 35), b, 0.01); });
+  for (const too of [false, true]) near(deviations(35, pullFor(35), too, { 3: correction('13', 35, pullFor(35), too) })[COMBOS.indexOf('13')], 0, 0.01);
+  assert.ok(deviations(20, PULL_START, false, { 3: correction('13', 20) })[COMBOS.indexOf('23')] < -5);
+  assert.equal(correction('12', 0, 0), 0); // already flat: pulling cannot help
 });
