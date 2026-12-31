@@ -64,8 +64,9 @@ export default function unroll(root, redraw) {
         g.restore();
       };
 
+      // the bell section is joined to the first valve; it starts to widen a little later (DIM.xBell)
       // arrowheads that move along the tube with the air
-      const xBell = DIM.xBell + extra, gap = (small ? 20 + 14 * e : 34) / s;
+      const xBell = start[1] + BYPASS[1] + (pressed.includes(1) ? EXTRA[1] : 0), gap = (small ? 20 + 14 * e : 34) / s;
       const arrows = (from, to) => {
         const long = small ? 6 : 10;
         for (let m = (time * 0.07) % gap; m < to; m += gap) {

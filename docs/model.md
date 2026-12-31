@@ -56,7 +56,8 @@ fit. The independent checks are listed below.
   (positions: IWK Vienna). The limits of 40 % and 70 % for smooth and distinct slurs are ours.
 - **Bends:** only a long-wave estimate (`bendCents`), not part of the impedance model.
 - **First figure:** tube length, width and valve tubing are to scale; the layout is simplified.
-  The leadpipe is shown up to the tuning slide (30 cm), of which 23 cm are tapered.
+  The leadpipe is shown up to the tuning slide (30 cm), of which 23 cm are tapered,
+  and the bell section from the first valve on (63 cm), of which 54 cm widen.
   Valves sit 68 to 75 cm from the rim, the second valve loop is drawn downwards. On narrow
   screens thin tubes are drawn slightly too wide so that their colour stays visible.
 - **Temperature figure:** uniform air temperature, effective open length 1.45 m, every valve
