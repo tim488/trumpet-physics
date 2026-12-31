@@ -103,8 +103,10 @@ test('only the trumpet bell brings resonances 2 to 6 close to whole numbers', ()
   assert.ok(top.late > 2200 && top.late < 2300 && Math.abs(top.early / top.trumpet - 0.5) < 0.02);
 });
 
-test('a small pocket-trumpet bell sends back about two thirds at 1200 Hz, the normal one a third', () => {
-  const share = (changes) => bellReflection(instrument([trumpetBore(0, changes).at(-1)], { T: 30, tol: 0.04, losses: false }), 1200, air(30));
-  assert.ok(Math.abs(share({}) - 1 / 3) < 0.03);
-  assert.ok(Math.abs(share({ rBell: 0.038 }) - 2 / 3) < 0.03);
+test('a small bell that opens early detunes the second resonance and reflects a third at 1500 Hz', () => {
+  const pocket = { rBell: 0.038, flare: 1 }, options = { T: 30, tol: 0.04 };
+  const share = (changes) => bellReflection(instrument([trumpetBore(0, changes).at(-1)], { ...options, losses: false }), 1500, air(30));
+  assert.ok(Math.abs(share(pocket) - 1 / 3) < 0.03 && share({}) < 0.1);
+  const f = peaks(sweep(instrument(trumpetBore(0, pocket), options), 160, 760, 2)).map((q) => q.f);
+  assert.ok(Math.abs(cents(2 * f[0], f[2]) - 70) < 6);
 });
