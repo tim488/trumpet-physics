@@ -6,7 +6,7 @@ const figures = [];
 export const motion = { on: !matchMedia('(prefers-reduced-motion: reduce)').matches };
 const css = () => getComputedStyle(document.documentElement);
 export let colors = {};
-const NAMES = ['surface', 'ink', 'ink2', 'grid', 's1', 's2', 's3', 'brass', 'brass-fill', 'pos', 'neg', 'mid', 'lip'];
+const NAMES = ['surface', 'ink', 'ink2', 'grid', 's1', 's2', 's3', 's4', 's5', 'brass', 'brass-fill', 'pos', 'neg', 'mid', 'lip'];
 export function readColors() {
   const c = css();
   colors = Object.fromEntries(NAMES.map((n) => [n, c.getPropertyValue(`--${n}`).trim()]));
@@ -105,6 +105,11 @@ export function choice(parent, items, value, onChange, labelDe, labelEn) {
   set(value);
   parent.append(g);
   return { set };
+}
+
+// Names for the colours of a drawing: [css variable, German, English].
+export function legend(root, de, en, items) {
+  root.append(el('ul', 'legend', `<li>${both(de, en)}</li>` + items.map(([v, de, en]) => `<li><i style="background: var(--${v})"></i>${both(de, en)}</li>`).join('')));
 }
 
 export function readout(root) {
