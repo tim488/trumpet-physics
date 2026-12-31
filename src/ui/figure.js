@@ -18,22 +18,31 @@ export function register(id, build) {
 }
 
 function redraw(f) { if (f.fig) f.fig.draw(f.time ?? 0); }
+function build(f) {
+  if (f.fig) return;
+  f.time = 0;
+  f.fig = f.build(f.root, () => redraw(f));
+  redraw(f);
+}
 export const redrawAll = () => figures.forEach(redraw);
 
 export function start() {
   readColors();
   const near = new IntersectionObserver((es) => es.forEach((e) => {
     const f = figures.find((x) => x.root === e.target);
-    if (e.isIntersecting && !f.fig) {
-      f.time = 0;
-      f.fig = f.build(f.root, () => redraw(f));
-      redraw(f);
-    }
+    if (e.isIntersecting) build(f);
   }), { rootMargin: '600px' });
   const seen = new IntersectionObserver((es) => es.forEach((e) => {
     figures.find((x) => x.root === e.target).visible = e.isIntersecting;
   }));
   figures.forEach((f) => { near.observe(f.root); seen.observe(f.root); });
+  // A figure adds height when it is built. Build all of them before a jump, or the target moves away.
+  const buildAll = () => figures.forEach(build);
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) buildAll(); }, true);
+  if (location.hash.length > 1) {
+    buildAll();
+    document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+  }
   onLang(redrawAll);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readColors(); redrawAll(); });
   addEventListener('resize', redrawAll);

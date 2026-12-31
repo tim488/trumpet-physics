@@ -54,7 +54,8 @@ fit. The independent checks are listed below.
 - **Steepening:** no wall losses, so it is slightly too strong. The input is a
   simplified pulse, not a measured mouthpiece signal. Local speed c + (γ+1)/2 · p/(ρc); shock distance
   x = 2ρc³ / ((γ+1) · (dp/dt)max); the widening tube is converted with z = ∫ D0/D(x) dx, which turns the 1.30 m
-  from the leadpipe onwards into 0.88 m.
+  from the leadpipe onwards into 0.88 m. A shock forms inside the tube once the pressure
+  rises faster than about 47 kPa/ms (measured: Hirschberg 1996, photographed: Pandya 2003).
 - **Mouthpiece shapes:** the funnel is a straight cone put into the model trumpet, not a
   measured horn mouthpiece in a horn. Differences in the flow of air are not modelled.
 - **Backbore:** the model uses a straight cone. Bent profiles r = r0 + (r1 - r0)·u^e move the note of the mouthpiece
