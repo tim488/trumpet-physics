@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { besselRatio, instrument, sweep, peaks, openEnd } from '../src/physics/acoustics.js';
 import { cylinder, cone, besselHorn } from '../src/physics/bore.js';
-import { trumpetBore, pipeOnly, hornFunction } from '../src/physics/trumpet.js';
+import { trumpetBore, pipeOnly, hornFunction, BELLS } from '../src/physics/trumpet.js';
+import { air } from '../src/physics/air.js';
 
 const cents = (a, b) => 1200 * Math.log2(a / b);
 
@@ -86,4 +87,18 @@ test('the bell stops reflecting at about 1500 Hz (Benade 1973)', () => {
   for (let d = 0; d < 0.3; d += 0.001) top = Math.max(top, hornFunction(bore, 1.39 - d));
   const fc = (346 * Math.sqrt(top)) / (2 * Math.PI);
   assert.ok(fc > 1300 && fc < 1700, `${fc}`);
+});
+
+test('only the trumpet bell brings resonances 2 to 6 close to whole numbers', () => {
+  const second = {}, worst = {}, top = {};
+  for (const id of Object.keys(BELLS)) {
+    const bore = trumpetBore(0, BELLS[id]);
+    const f = peaks(sweep(instrument(bore, { T: 30, tol: 0.04 }), 160, 760, 2)).map((q) => q.f).slice(0, 5);
+    const off = f.map((v, i) => 1200 * Math.log2((4 * v) / f[2] / (i + 2)));
+    second[id] = off[0]; worst[id] = Math.max(...off.map(Math.abs));
+    top[id] = Math.max(...Array.from({ length: 400 }, (_, i) => (air(30).c * Math.sqrt(hornFunction(bore, 1.39 - i * 0.001))) / (2 * Math.PI)));
+  }
+  assert.ok(worst.trumpet < 25 && worst.late > 50 && worst.early > 70);
+  assert.ok(Math.abs(second.early - 85) < 5 && Math.abs(second.late + 60) < 5);
+  assert.ok(top.late > 2200 && top.late < 2300 && Math.abs(top.early / top.trumpet - 0.5) < 0.02);
 });
