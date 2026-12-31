@@ -55,6 +55,8 @@ fit. The independent checks are listed below.
 - **Valve position figure:** pressure in the model trumpet at 23 and 75 cm from the rim
   (positions: IWK Vienna). The limits of 40 % and 70 % for smooth and distinct slurs are ours.
 - **Bends:** only a long-wave estimate (`bendCents`), not part of the impedance model.
+- **Piano strings in the puzzle:** lengths are exactly 1/n for ideal natural notes and equal thickness and
+  tension. Real pianos use thicker, shorter bass strings and equal temperament (up to 31 cents off at n = 7).
 - **First figure:** tube length, width and valve tubing are to scale; the layout is simplified.
   The leadpipe is shown up to the tuning slide (30 cm), of which 23 cm are tapered,
   and the bell section from the first valve on (63 cm), of which 54 cm widen.
