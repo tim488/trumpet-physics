@@ -94,9 +94,11 @@ fit. The independent checks are listed below.
 - **Other instruments:** only the trumpet is modelled in full. Horn, trombone, euphonium
   and tuba use nominal lengths, ideal natural notes and published results (first
   resonances and ghost notes: Mattéoli et al. 2022; brassiness: Myers et al. 2010).
-- **Pedal note:** Velut et al. (2014) found that the first resonance alone can carry it and
-  that the higher ones pull it to pitch. The older account, by cooperation of the higher
-  resonances only, is still common in textbooks.
+- **Pedal note:** on the trumpet good players can produce it, supported by the resonances above (Benade 1973; Wolfe,
+  UNSW). That it is weak there and easier on the flugelhorn is players' experience; it fits Velut et al. (2014): in
+  conical instruments such as saxhorns the first resonance lies close to the harmonic series, in trumpet and trombone
+  far below. Their simulations cover trombone and saxhorn, not the trumpet. A tube of our model that widens from
+  40 cm on has its first resonance at the pedal note, the trumpet six semitones below. No flugelhorn was measured.
 - **Geometry:** bends, valve passages and leaks are ignored, as are wall vibrations.
 - **Measured resonances** were read off a printed figure, about ±5 Hz.
 - **Sounds** are synthetic and only illustrate pitch and spectrum.

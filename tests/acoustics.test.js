@@ -115,3 +115,12 @@ test('for an early-opening bell the mouthpiece corrects the high resonances and 
   assert.ok(l.low < none.low / 4 && l.high >= none.high, 'the leadpipe acts on the low ones');
   assert.ok(both.mean < 18 && m.mean > 28 && l.mean > 38, 'neither is enough on its own');
 });
+
+test('in a tube that widens early the first resonance moves up to the pedal note', () => {
+  const gap = (changes) => {
+    const f = peaks(sweep(instrument(trumpetBore(0, changes), { T: 30, tol: 0.05 }), 40, 700, 2)).map((q) => q.f);
+    return cents(f[0], f[3] / 4) / 100; // semitones between resonance 1 and the pedal note
+  };
+  assert.ok(Math.abs(gap({}) + 6) < 0.5);
+  assert.ok(Math.abs(gap({ flare: 1, xLeadEnd: 0.3, xBell: 0.4, rBell: 0.076 })) < 1);
+});
