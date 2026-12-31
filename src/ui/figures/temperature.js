@@ -17,14 +17,17 @@ export default function temperature(root, redraw) {
   const pick = choice(bar, [['', 'aus', 'off'], ...['12', '23', '13', '123'].map((k) => [k, [...k].join(' + ')])], '', (k) => { fix = k; redraw(); }, 'Griff ganz ausgleichen', 'Correct one fingering fully');
   button(bar, 'Zurücksetzen', 'Reset', () => { T = 20; pull = PULL_START; too = false; fix = ''; pick.set(''); sT.set(T); sP.set(1000 * pull); redraw(); });
 
-  // a slide: two fixed sleeves and a bow that moves out to the right
+  // a slide: two fixed sleeves and a bow that moves out to the right; the part pulled out is orange
   const bow = (g, x, name, out, sleeve, scale) => {
-    const y0 = 34, y1 = 58, end = x + sleeve + 12 + scale * out;
-    const path = [[x, y0], [end, y0]];
+    const y0 = 34, y1 = 58, from = x + sleeve, to = from + scale * out, end = to + 12;
+    const path = [[to, y0], [end, y0]];
     for (let a = -90; a <= 90; a += 10) path.push([end + 12 * Math.cos((a * Math.PI) / 180), 46 + 12 * Math.sin((a * Math.PI) / 180)]);
-    path.push([x, y1]);
-    line(g, path, colors.s2, { width: 5 });
-    for (const y of [y0, y1]) line(g, [[x, y], [x + sleeve, y]], colors.brass, { width: 9 });
+    path.push([to, y1]);
+    line(g, path, colors.brass, { width: 5 });
+    g.fillStyle = colors.s2;
+    for (const y of [y0, y1]) g.fillRect(from, y - 3.5, to - from, 7);
+    g.fillStyle = colors.brass;
+    for (const y of [y0, y1]) g.fillRect(x, y - 4.5, sleeve, 9);
     text(g, name, x - 4, 14, { color: colors.ink });
     text(g, `${num(1000 * out, 1)} mm`, x - 4, 78);
   };
