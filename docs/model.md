@@ -55,6 +55,8 @@ fit. The independent checks are listed below.
 - **Valve position figure:** pressure in the model trumpet at 23 and 75 cm from the rim
   (positions: IWK Vienna). The limits of 40 % and 70 % for smooth and distinct slurs are ours.
 - **Bends:** only a long-wave estimate (`bendCents`), not part of the impedance model.
+- **First figure:** tube length, width and valve tubing are to scale; the layout is simplified.
+  Valves sit 68 to 75 cm from the rim, the second valve loop is drawn downwards.
 - **Temperature figure:** uniform air temperature, effective open length 1.45 m, every valve
   exact on its own at 20 °C with the tuning slide out by 10 mm (an assumption). Breath
   warming and the expansion of the brass are left out. A single fingering is corrected with
