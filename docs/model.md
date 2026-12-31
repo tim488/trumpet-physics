@@ -48,6 +48,8 @@ fit. The independent checks are listed below.
   40 cents above the resonance), because the simulated lips start from rest and take
   more than 0.1 s to build up. Timing is reliable; the low-pressure peaks are
   exaggerated, so the figure shows no units.
+- **Lip equations:** h'' + (w/Q) h' + w² (h - H) = (p_mouth - p)/mu; flow u = b h sqrt(2 (p_mouth - p)/rho); p follows
+  from u through the impedance, written as a sum of 13 modes. Closed lips are stiffer and strongly damped.
 - **Steepening:** no wall losses, so it is slightly too strong. The input is a
   simplified pulse, not a measured mouthpiece signal.
 - **Mouthpiece shapes:** the funnel is a straight cone put into the model trumpet, not a
