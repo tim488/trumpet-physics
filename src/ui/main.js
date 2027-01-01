@@ -1,5 +1,5 @@
 import { register, start, motion } from './figure.js';
-import { setLang, initialLang } from './lang.js';
+import { setLang, initialLang, onLang, tr } from './lang.js';
 import { stop } from './audio.js';
 import { initTheme } from './theme.js';
 import string from './figures/string.js';
@@ -46,8 +46,14 @@ for (const b of document.querySelectorAll('[data-set-lang]')) b.addEventListener
 });
 
 const m = document.getElementById('motion');
-const show = () => m.setAttribute('aria-pressed', String(!motion.on));
+const show = () => {
+  m.title = motion.on ? tr('Animation anhalten', 'Pause animation') : tr('Animation abspielen', 'Play animation');
+  m.setAttribute('aria-label', m.title);
+  m.querySelector('.pause').style.display = motion.on ? '' : 'none';
+  m.querySelector('.play').style.display = motion.on ? 'none' : '';
+};
 m.addEventListener('click', () => { motion.on = !motion.on; show(); });
+onLang(show);
 show();
 document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
 start();
