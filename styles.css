@@ -14,7 +14,7 @@ body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.
 
 .bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: flex-end; gap: 16px; padding: 8px 20px; background: var(--page); border-bottom: 1px solid var(--rule); }
 .langs { display: flex; }
-.bar svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.bar svg { display: block; }
 #motion svg { display: none; }
 #theme { padding: 8px 9px; }
 #theme .moon path, #theme .sun circle { fill: currentColor; }
