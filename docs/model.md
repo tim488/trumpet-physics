@@ -100,7 +100,9 @@ fit. The independent checks are listed below.
   level relative to the front in dB at 30, 60, 90, 120, 150, 180°): 1212 Hz measured -2, -7, -8, -7, -7, -6, computed
   -1, -3, -6, -7, -7, -5; 3257 Hz measured -5, -13, -21, -26, -21, -15, computed -4, -15, -28, -29, -26, -21.
 - **Other instruments:** only the trumpet is modelled in full. Horn, trombone, euphonium
-  and tuba use nominal lengths, ideal natural notes and published results (brassiness: Myers et al. 2010).
+  and tuba use nominal lengths, ideal natural notes and published results. Brassiness: trombone
+  and tuba from Myers et al. 2010, flugelhorn (0.46 to 0.52, later trumpets 0.58 to 0.70) from Myers 2012, euphonium
+  from Campbell & Myers 2023.
 - **Pedal note:** on the trumpet good players can produce it, supported by the resonances above (Benade 1973; Wolfe,
   UNSW). That it is weak there and easier on the flugelhorn is players' experience; it fits Velut et al. (2014): in
   conical instruments such as saxhorns the first resonance lies close to the harmonic series, in trumpet and trombone
