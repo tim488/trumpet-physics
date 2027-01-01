@@ -16,3 +16,7 @@ dependencies and no build step. Any static web host works.
 - `index.html` holds all text. German and English stand next to each other.
 - `src/physics/` is the model, `src/ui/figures/` has one file per figure.
 - [docs/model.md](docs/model.md) describes methods, checks and limits.
+
+## License
+
+[MIT](LICENSE)
