@@ -1,0 +1,8 @@
+/* Dark colours. index.html loads them by system setting, src/ui/theme.js by choice. */
+:root {
+  color-scheme: dark;
+  --page: #101214; --surface: #191919; --ink: #eceef0; --ink2: #a0a6ad; --grid: #30343a; --rule: #3a3f46;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b;
+  --brass: #cfa347; --brass-fill: #5a4720;
+  --pos: #dc3c3d; --neg: #338ced; --mid: #34383d; --lip: #a8635e;
+}

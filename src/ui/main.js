@@ -1,6 +1,7 @@
 import { register, start, motion } from './figure.js';
 import { setLang, initialLang } from './lang.js';
 import { stop } from './audio.js';
+import { initTheme } from './theme.js';
 import string from './figures/string.js';
 import family from './figures/family.js';
 import slide from './figures/slide.js';
@@ -35,6 +36,7 @@ const all = { unroll, riddle, lengths, hertz, particles, mixer, pulse, string, s
 for (const [id, f] of Object.entries(all)) register(`fig-${id}`, f);
 
 setLang(initialLang() === 'en' ? 'en' : 'de');
+initTheme();
 for (const b of document.querySelectorAll('[data-set-lang]')) b.addEventListener('click', () => {
   setLang(b.dataset.setLang);
   // keep the address in step, so that a copied link opens in the same language

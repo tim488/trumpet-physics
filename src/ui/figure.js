@@ -1,6 +1,7 @@
 // Lifecycle of the interactive figures: built when they come near the screen,
 // animated only while visible and while animation is switched on.
 import { onLang, both, tr } from './lang.js';
+import { onTheme } from './theme.js';
 
 const figures = [];
 export const motion = { on: !matchMedia('(prefers-reduced-motion: reduce)').matches };
@@ -44,7 +45,7 @@ export function start() {
     document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
   }
   onLang(redrawAll);
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readColors(); redrawAll(); });
+  onTheme(() => { readColors(); redrawAll(); });
   addEventListener('resize', redrawAll);
   let last = performance.now();
   const tick = (now) => {

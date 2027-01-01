@@ -27,3 +27,9 @@ test('contents and chapters match', () => {
   const sections = [...html.matchAll(/<section id="(\w+)">/g)].map((m) => m[1]);
   assert.deepEqual(links, sections);
 });
+
+test('the dark theme replaces every colour of the light one', () => {
+  const names = (f) => [...readFileSync(new URL(f, root), 'utf8').split('}')[0].matchAll(/(--[\w-]+):/g)].map((m) => m[1]).filter((n) => n !== '--serif').sort();
+  assert.ok(names('dark.css').length > 10);
+  assert.deepEqual(names('dark.css'), names('styles.css'));
+});
