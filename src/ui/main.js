@@ -35,7 +35,13 @@ const all = { unroll, riddle, lengths, hertz, particles, mixer, pulse, string, s
 for (const [id, f] of Object.entries(all)) register(`fig-${id}`, f);
 
 setLang(initialLang() === 'en' ? 'en' : 'de');
-for (const b of document.querySelectorAll('[data-set-lang]')) b.addEventListener('click', () => setLang(b.dataset.setLang));
+for (const b of document.querySelectorAll('[data-set-lang]')) b.addEventListener('click', () => {
+  setLang(b.dataset.setLang);
+  // keep the address in step, so that a copied link opens in the same language
+  const url = new URL(location.href);
+  url.searchParams.set('lang', b.dataset.setLang);
+  history.replaceState(null, '', url);
+});
 
 const m = document.getElementById('motion');
 const show = () => m.setAttribute('aria-pressed', String(!motion.on));
@@ -44,9 +50,22 @@ show();
 document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
 start();
 
+// on narrow screens the table of contents opens from the bar
+const toc = document.getElementById('toc'), opener = document.getElementById('contents');
+const openToc = (on) => { toc.classList.toggle('open', on); opener.setAttribute('aria-expanded', String(on)); };
+opener.addEventListener('click', () => openToc(!toc.classList.contains('open')));
+document.addEventListener('click', (e) => { if (!opener.contains(e.target) && (!toc.contains(e.target) || e.target.closest('a'))) openToc(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && toc.classList.contains('open')) { openToc(false); opener.focus(); } });
+
 // highlight the current chapter in the table of contents
 const links = [...document.querySelectorAll('nav.toc a')];
 const spy = new IntersectionObserver((es) => es.forEach((e) => {
-  if (e.isIntersecting) links.forEach((a) => a.toggleAttribute('aria-current', a.hash === `#${e.target.id}`));
+  if (!e.isIntersecting) return;
+  for (const a of links) {
+    if (a.hash !== `#${e.target.id}`) { a.removeAttribute('aria-current'); continue; }
+    a.setAttribute('aria-current', 'true');
+    // the list can be taller than the window: keep the current chapter in sight
+    if (a.offsetTop < toc.scrollTop || a.offsetTop + a.offsetHeight > toc.scrollTop + toc.clientHeight) toc.scrollTop = a.offsetTop - toc.clientHeight / 2;
+  }
 }), { rootMargin: '-20% 0px -70% 0px' });
 document.querySelectorAll('main section[id]').forEach((s) => spy.observe(s));

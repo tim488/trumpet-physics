@@ -5,17 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wie eine Trompete funktioniert</title>
 <meta name="description" content="Die Physik der Trompete, interaktiv erklärt. The physics of the trumpet, explained interactively.">
-<link rel="icon" href="data:,">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wie eine Trompete funktioniert · How a trumpet works">
+<meta property="og:description" content="Die Physik der Trompete, interaktiv erklärt. The physics of the trumpet, explained interactively.">
+<meta property="og:url" content="https://tim488.github.io/trumpet-physics/">
+<meta property="og:image" content="https://tim488.github.io/trumpet-physics/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 <script type="module" src="src/ui/main.js"></script>
 </head>
 <body>
 <header class="bar">
-<div class="langs" role="group" aria-label="Sprache / Language"><button type="button" data-set-lang="de">Deutsch</button><button type="button" data-set-lang="en">English</button></div>
+<button type="button" id="contents" aria-expanded="false" aria-controls="toc"><span lang="de">Inhalt</span><span lang="en">Contents</span></button>
+<div class="langs" role="group" aria-label="Sprache / Language"><button type="button" data-set-lang="de" aria-label="Deutsch">De<span class="long">utsch</span></button><button type="button" data-set-lang="en" aria-label="English">En<span class="long">glish</span></button></div>
 <button type="button" id="motion"><span lang="de">Animation anhalten</span><span lang="en">Pause animation</span></button>
 </header>
 <div class="layout">
-<nav class="toc" aria-label="Inhalt / Contents"><ol>
+<nav class="toc" id="toc" aria-label="Inhalt / Contents"><ol>
 <li class="part"><span lang="de">Worum es geht</span><span lang="en">What it is about</span></li>
 <li><a href="#riddle"><span lang="de">Ein Rätsel zum Anfang</span><span lang="en">A puzzle to begin with</span></a></li>
 <li><a href="#loop"><span lang="de">Ein Kreislauf aus Lippen und Luft</span><span lang="en">The principle in one loop</span></a></li>
@@ -48,6 +57,7 @@
 <li><a href="#sources"><span lang="de">Quellen</span><span lang="en">Sources</span></a></li>
 </ol></nav>
 <main>
+<noscript><div class="note nojs"><p lang="de">Die Bilder auf dieser Seite werden im Browser berechnet. Dafür muss JavaScript eingeschaltet sein.</p><p lang="en">The figures on this page are computed in the browser, and the English text is switched on by a script. Please turn on JavaScript to see both.</p></div></noscript>
 <div class="intro">
 <h1><span lang="de">Wie eine Trompete funktioniert</span><span lang="en">How a trumpet works</span></h1>
 <p class="lead" lang="de">Im Grunde ist eine Trompete nur ein knapp 1,4 Meter langes Messingrohr, in das jemand mit gespannten Lippen hineinbläst. Und doch hat sie einen der durchdringendsten Klänge des ganzen Orchesters. Wie aus Atem ein solcher Klang wird, davon handelt diese Seite. Das meiste gilt genauso für Posaune, Horn, Euphonium und Tuba, und weiter hinten geht es darum, was bei ihnen anders ist.</p>
@@ -512,13 +522,16 @@
 <p lang="de"><strong>Darauf stützt sich diese Seite außerdem</strong></p>
 <p lang="en"><strong>What else this page is based on</strong></p>
 <ul class="sources">
+<li><a href="https://doi.org/10.1121/1.414601">Adachi, S., Sato, M. (1996): Trumpet sound simulation using a two-dimensional lip vibration model. JASA 99</a></li>
 <li><a href="https://ccrma.stanford.edu/marl/Benade/documents/Benade-Trumpet-1973.pdf">Benade, A. H. (1973): Trumpet Acoustics</a></li>
 <li><a href="https://doi.org/10.1121/10.0001466">Boutin, H., Smith, J., Wolfe, J. (2020): Trombone lip mechanics with inertive and compliant loads. JASA 147</a></li>
 <li><a href="https://dael.euracoustics.org/confs/fa2023/data/articles/000481.pdf">Campbell, M., Myers, A. (2023): The contributions of Joël Gilbert to the understanding of “brassiness”. Forum Acusticum</a></li>
 <li><a href="https://www.phys.unsw.edu.au/jw/reprints/TrumpetTract.pdf">Chen, J.-M., Smith, J., Wolfe, J. (2012): Do trumpet players tune resonances of the vocal tract? JASA 131</a></li>
+<li><a href="https://doi.org/10.1006/jsvi.2000.3487">Dalmont, J.-P., Nederveen, C. J., Joly, N. (2001): Radiation impedance of tubes with different flanges: numerical and experimental investigations. Journal of Sound and Vibration 244</a></li>
 <li><a href="https://www.phys.unsw.edu.au/jw/reprints/DellISMA2010.pdf">Dell, N. et al. (2010): The effect of hand and mute on the impedance spectra of the horn. ISMA</a></li>
 <li><a href="https://www.phys.unsw.edu.au/music/people/publications/Fletcheretal1999.pdf">Fletcher, N. H., Tarnopolsky, A. (1999): Blowing pressure, power, and spectrum in trumpet playing. JASA 105</a></li>
 <li><a href="https://hal.science/hal-00643184">Félix, S., Dalmont, J.-P. (2012): Effects of bending portions of the air column on the acoustical resonances of a wind instrument. JASA 131</a></li>
+<li><a href="https://doi.org/10.1121/1.1608962">Hélie, T. (2003): Unidimensional models of acoustic propagation in axisymmetric waveguides. JASA 114</a></li>
 <li>Hirschberg, A. et al. (1996): Shock waves in trombones. JASA 99, 1754–1758</li>
 <li><a href="https://hyperphysics.gsu.edu/hbase/Music/trumpet.html">HyperPhysics: The Trumpet</a></li>
 <li><a href="https://iwk.mdw.ac.at/?PageId=78">Institut für musikalische Akustik – Wiener Klangstil: Trompete</a></li>
@@ -533,6 +546,7 @@
 <li><a href="https://doi.org/10.1121/1.1628682">Pandya, B. H., Settles, G. S., Miller, J. D. (2003): Schlieren imaging of shock waves from a trumpet. JASA 114</a></li>
 <li><a href="http://la.trompette.online.fr/Smith/IOA/material.htm">Smith, R. (1986): The effect of material in brass instruments: a review. Proc. Institute of Acoustics 8</a></li>
 <li><a href="https://hal.science/hal-01086749">Velut, L. et al. (2014): Numerical simulation of the production of pedal notes in brass instruments</a></li>
+<li><a href="https://doi.org/10.3813/aaa.919039">Velut, L. et al. (2017): How well can linear stability analysis predict the behaviour of an outward-striking valve brass instrument model? Acta Acustica united with Acustica 103</a></li>
 <li><a href="https://pub.dega-akustik.de/DAGA_2021/data/articles/000303.pdf">Corcuera Marruffo, A. et al. (2021): Experimental investigation of high-resolution measurements of directivity patterns. DAGA, Wien</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Pitch_of_brass_instruments">Wikipedia: Pitch of brass instruments (tube lengths)</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Nassim_Maalouf">Wikipedia: Nassim Maalouf</a></li>
